@@ -1,3 +1,5 @@
+//https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@
+
 (() => {
   const TENSE_DATA_URL = "https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/TA@b7fde26e54d7b6993dd95c0bdccf290737d4ff59/questions_data.json";
   const PREP_DATA_URL = "https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/TA@352ff0b6371f50c5aca274882e48d160fd869f9c/prepositions_50.json";
@@ -1268,16 +1270,7 @@
 
       hskLevelScreen.style.display = 'none';
       chineseVocabScreen.style.display = 'block';
-      icon = `
-        <svg class="vocab-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          <path d="M8 7h6"></path>
-          <path d="M8 11h4"></path>
-          <path d="m15.5 14.5 4-4 2 2-4 4-2.5.5.5-2.5z"></path>
-        </svg>
-      `;
-      headerTitle.textContent = `${icon} Luyện từ vựng HSK ${level}`;
+      headerTitle.textContent = `Luyện từ vựng HSK ${level}`;
       headerSubtitle.textContent = `${data.length} từ • Viết Hán tự trong 10 giây`;
 
       vocabStreak = 0;
@@ -1309,7 +1302,7 @@
     progressBubble.classList.remove('show');
     calendarPopup.classList.remove('show');
 
-    headerTitle.textContent = '🇨🇳 Luyện từ vựng tiếng Trung';
+    headerTitle.textContent = 'Luyện từ vựng tiếng Trung';
     headerSubtitle.textContent = 'Chọn cấp độ HSK để bắt đầu';
     btnBackMode.style.display = 'inline-flex';
     hskLevelScreen.style.display = 'block';
