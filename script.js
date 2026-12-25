@@ -1268,7 +1268,16 @@
 
       hskLevelScreen.style.display = 'none';
       chineseVocabScreen.style.display = 'block';
-      headerTitle.textContent = `🇨🇳 Luyện từ vựng HSK ${level}`;
+      icon = `
+        <svg class="vocab-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          <path d="M8 7h6"></path>
+          <path d="M8 11h4"></path>
+          <path d="m15.5 14.5 4-4 2 2-4 4-2.5.5.5-2.5z"></path>
+        </svg>
+      `;
+      headerTitle.textContent = `${icon} Luyện từ vựng HSK ${level}`;
       headerSubtitle.textContent = `${data.length} từ • Viết Hán tự trong 10 giây`;
 
       vocabStreak = 0;
