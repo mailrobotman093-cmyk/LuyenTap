@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>.::Hệ thống học tập tự rèn luyện::.</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@4f893e990573fe6e8ff40d2404914a64a711f79a/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <h1 id="headerTitle">📘 Hệ thống học tập tự rèn luyện</h1>
+        <p id="headerSubtitle"></p>
+      </div>
+      <button id="btnBackMode" class="btn-back-home" style="display:none;" title="Quay lại chọn chủ đề">⇄ Đổi chủ đề</button>
+    </div>
+
+    <div class="setup-panel" id="setupPanel" style="display:none;">
+      <div class="setup-group">
+        <label for="numQuestions">Số câu muốn làm</label>
+        <select id="numQuestions"></select>
+      </div>
+      <div class="setup-group">
+        <label>Đếm ngược thời gian</label>
+        <div class="toggle-row">
+          <label class="switch" title="Bật/Tắt đếm ngược">
+            <input type="checkbox" id="useCountdown">
+            <span class="slider"></span>
+          </label>
+          <input type="number" id="countdownMinutes" min="1" max="180" value="15" style="width:70px" disabled>
+          <span style="font-size:0.85rem">phút</span>
+        </div>
+      </div>
+      <button id="btnApplySetup" class="btn btn-primary" style="align-self:flex-end" disabled>Đang tải dữ liệu...</button>
+    </div>
+    <div class="session-info" id="sessionInfo" style="display:none;"></div>
+    <div class="controls" id="controlsBar" style="display:none;">
+      <button id="btnStart" class="btn btn-primary" disabled>▶ Bắt đầu làm bài</button>
+    </div>
+  </header>
+
+  <!-- Màn hình chọn chế độ ngay từ khi mở trang -->
+  <section id="modeSelectorScreen" class="mode-selector-screen">
+    <div class="mode-selector-card">
+      <h2>Chọn chủ đề luyện tập</h2>
+      <p class="mode-subtitle">Nhấn vào một trong các chủ đề bên dưới để mở cấu hình đề, đồng hồ và làm bài.</p>
+      <div class="mode-buttons-grid">
+        <button type="button" id="btnChooseTense" class="big-mode-btn tense-mode">
+          <span class="big-mode-icon">⏱️</span>
+          <span class="big-mode-title">Thì (Tense)</span>
+          <span class="big-mode-desc">Luyện chia động từ theo 12 thì tiếng Anh</span>
+        </button>
+        <button type="button" id="btnChoosePrep" class="big-mode-btn prep-mode">
+          <span class="big-mode-icon">📍</span>
+          <span class="big-mode-title">Giới từ (Prepositions)</span>
+          <span class="big-mode-desc">Luyện điền giới từ đơn (50 câu)</span>
+        </button>
+        <button type="button" id="btnChooseDigital" class="big-mode-btn digital-mode">
+          <span class="big-mode-icon">💻</span>
+          <span class="big-mode-title">Công nghệ số và ứng dụng</span>
+          <span class="big-mode-desc">Tải file ngân hàng câu hỏi (.txt) • Ngẫu nhiên 50 câu</span>
+        </button>
+        <button type="button" id="btnChooseElearning" class="big-mode-btn elearning-mode">
+          <span class="big-mode-icon">🌐</span>
+          <span class="big-mode-title">Tổng quan Internet và E-learning</span>
+          <span class="big-mode-desc">Tải file ngân hàng câu hỏi (.txt) • Ngẫu nhiên 50 câu</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Khu vực tải file TXT cho 2 môn trắc nghiệm -->
+  <section id="mcqUploadScreen" style="display:none; max-width:820px; margin:1.5rem auto; padding:0 1rem;">
+    <div class="upload-box">
+      <h3 id="mcqUploadTitle">Tải lên ngân hàng câu hỏi (.txt)</h3>
+      <p>Chọn file định dạng <strong>.txt</strong> theo cấu trúc <em>Câu 1: ... / a. ... / b. ... / c. ... / d. ... / Đáp án: a</em>. Hệ thống sẽ lấy ngẫu nhiên <strong>50 câu</strong> và xáo trộn thứ tự đáp án.</p>
+      <input type="file" id="mcqFileInput" accept=".txt,text/plain">
+      <div id="mcqUploadStatus" class="upload-status">Chưa có file nào được chọn.</div>
+    </div>
+  </section>
+
+  <!-- Bong bóng nổi Đồng hồ cát góc trên bên phải -->
+  <div id="hourglassBubble" class="hourglass-bubble" title="Nhấn để tạm dừng / tiếp tục">
+    <div class="hourglass-wrap">
+      <div class="hourglass-css">
+        <div class="hg-top"><div class="hg-sand-top"></div></div>
+        <div class="hg-stream"></div>
+        <div class="hg-bottom"><div class="hg-sand-bottom"></div></div>
+      </div>
+    </div>
+    <div id="timerText" class="hg-time-text">00:00</div>
+    <div class="hg-pause-badge">Tạm dừng</div>
+  </div>
+
+  <!-- Bong bóng nổi tiến độ câu hỏi (x/y) góc dưới bên phải -->
+  <div id="progressBubble" class="progress-bubble" title="Xem danh sách câu hỏi">0/50</div>
+
+  <!-- Popup danh sách câu hỏi kiểu Calendar -->
+  <div id="calendarPopup" class="calendar-popup">
+    <div class="calendar-popup-header">
+      <span>Danh sách câu hỏi</span>
+      <span id="calSummaryText" style="color:var(--success);font-size:0.8rem;">0/50</span>
+    </div>
+    <div id="calendarGrid" class="calendar-grid"></div>
+  </div>
+
+  <main id="questionsContainer" style="display:none;">
+    <p style="text-align:center;color:var(--muted);padding:2rem 1rem;">
+      Hãy chọn số câu và nhấn <strong>Tạo đề</strong> để bắt đầu.
+    </p>
+  </main>
+  <div class="sticky-footer" id="footer" style="display:none;">
+    <button id="btnSubmit" class="btn btn-success">Nộp bài</button>
+  </div>
+  <button id="scrollTopBtn" class="scroll-btn" title="Lên đầu trang">↑</button>
+  <button id="scrollBottomBtn" class="scroll-btn" title="Xuống cuối trang">↓</button>
+  <div class="vocab-popup" id="vocabPopup"></div>
+  <div class="modal-overlay" id="incompleteModal">
+    <div class="modal">
+      <h2>⚠️ Chưa hoàn thành đủ số câu</h2>
+      <p>Bạn còn <strong id="missingCount">0</strong> câu chưa làm.</p>
+      <ul id="missingList" style="max-height:140px;overflow-y:auto;padding-left:1.2rem;"></ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnGoToMissing">Đi đến câu còn thiếu</button>
+        <button class="btn btn-warning" id="btnSkipSubmit">Bỏ qua và nộp bài</button>
+        <button class="btn btn-secondary" id="btnCancelModal">Tiếp tục làm</button>
+      </div>
+    </div>
+  </div>
+  <section class="summary-section" id="summarySection">
+    <div class="summary-card">
+      <h2 style="text-align:center;margin-bottom:0.5rem;">📊 Kết quả làm bài</h2>
+      <div class="grade" id="gradeDisplay">A (4.0)</div>
+      <p style="text-align:center;color:var(--muted);" id="gradeDesc"></p>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="label">Bắt đầu</div><div class="value" id="startTime" style="font-size:0.9rem;">-</div></div>
+        <div class="stat-box"><div class="label">Kết thúc</div><div class="value" id="endTime" style="font-size:0.9rem;">-</div></div>
+        <div class="stat-box"><div class="label">Tổng số phút</div><div class="value" id="totalTime">-</div></div>
+        <div class="stat-box"><div class="label">TB / câu</div><div class="value" id="avgTimePerQuestion">-</div></div>
+        <div class="stat-box"><div class="label">Điểm hệ 10</div><div class="value" id="score10Display" style="color:var(--primary)">0.0</div></div>
+        <div class="stat-box"><div class="label">Điểm GPA</div><div class="value" id="gpaDisplay" style="color:var(--success)">0.0</div></div>
+        <div class="stat-box"><div class="label">Đã làm</div><div class="value" id="totalDone">0</div></div>
+        <div class="stat-box"><div class="label">Đúng</div><div class="value" style="color:var(--success)" id="totalCorrect">0</div></div>
+        <div class="stat-box"><div class="label">Sai</div><div class="value" style="color:var(--error)" id="totalWrong">0</div></div>
+        <div class="stat-box"><div class="label">Tỷ lệ</div><div class="value" id="percent">0%</div></div>
+      </div>
+      <div id="englishOnlyStats">
+        <h3 style="margin:1.1rem 0 0.4rem;font-size:1.05rem;">⚠️ Mức độ nhầm lẫn</h3>
+        <div id="severityStats" class="stats-grid"></div>
+        <h3 style="margin:1.1rem 0 0.4rem;font-size:1.05rem;" id="breakdownTitle">📈 Thành thạo từng thì</h3>
+        <div class="tense-list" id="tenseStats"></div>
+      </div>
+      <div style="text-align:center;margin-top:1.4rem;">
+        <button class="btn btn-primary" onclick="location.reload()">Làm đề mới</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@9dda518e542784db3c725afd6131161d6442fba9/script.js"></script>
+</body>
+</html>
