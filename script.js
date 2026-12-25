@@ -40,6 +40,7 @@
 
   let currentMode = null;
   let isMcqMode = false;
+  let isChineseMode = false;
   let QUESTIONS = [];
   let SESSION_SIZE = 50;
   let ACTIVE_QUESTIONS = [];
@@ -368,14 +369,17 @@
     clearInterval(timerInterval);
     currentMode = null;
     isMcqMode = false;
+    isChineseMode = false;
     started = false;
     submitted = false;
     isPaused = false;
-    headerTitle.textContent = '📘 Trung tâm Luyện tập Ngữ pháp Tiếng Anh';
-    headerSubtitle.textContent = 'Chọn chế độ luyện tập: Thì (Tense) hoặc Giới từ (Prepositions)';
+    headerTitle.textContent = '📘 Hệ thống học tập tự rèn luyện';
+    headerSubtitle.textContent = '';
     btnBackMode.style.display = 'none';
     setupPanel.style.display = 'none';
     mcqUploadScreen.style.display = 'none';
+    hskLevelScreen.style.display = 'none';
+    chineseVocabScreen.style.display = 'none';
     sessionInfo.style.display = 'none';
     controlsBar.style.display = 'none';
     container.style.display = 'none';
@@ -1085,4 +1089,256 @@
   });
   document.getElementById('btnSkipSubmit').addEventListener('click', () => doSubmit(true));
   document.getElementById('btnCancelModal').addEventListener('click', () => incompleteModal.classList.remove('show'));
+
+  /* ========== Chinese Vocabulary Mode ========== */
+  const hskLevelScreen = document.getElementById('hskLevelScreen');
+  const chineseVocabScreen = document.getElementById('chineseVocabScreen');
+  const btnChooseChinese = document.getElementById('btnChooseChinese');
+  const hskLoadStatus = document.getElementById('hskLoadStatus');
+  const vocabMeaningEl = document.getElementById('vocabMeaning');
+  const vocabHanziInput = document.getElementById('vocabHanziInput');
+  const vocabTimerEl = document.getElementById('vocabTimer');
+  const btnCheckVocab = document.getElementById('btnCheckVocab');
+  const btnNextVocab = document.getElementById('btnNextVocab');
+  const vocabResultEl = document.getElementById('vocabResult');
+  const streakCountEl = document.getElementById('streakCount');
+  const totalCorrectVocabEl = document.getElementById('totalCorrectVocab');
+  const totalAttemptedEl = document.getElementById('totalAttempted');
+
+  let chineseVocabList = [];
+  let currentVocab = null;
+  let vocabStreak = 0;
+  let vocabTotalCorrect = 0;
+  let vocabAttempted = 0;
+  let vocabTimerInterval = null;
+  let vocabRemaining = 10;
+  let vocabAnswered = false;
+  let currentHskLevel = 0;
+
+  function normalizeHanzi(s) {
+    return (s || '')
+      .replace(/\s+/g, '')
+      .replace(/[|｜]/g, '|')
+      .trim();
+  }
+
+  function getAcceptableHanzi(raw) {
+    const base = normalizeHanzi(raw);
+    if (!base) return [];
+    const parts = base.split('|').map(p => p.trim()).filter(Boolean);
+    return parts.length ? parts : [base];
+  }
+
+  function isHanziCorrect(userInput, correctRaw) {
+    const user = normalizeHanzi(userInput);
+    if (!user) return false;
+    const acceptables = getAcceptableHanzi(correctRaw);
+    return acceptables.some(a => a === user);
+  }
+
+  function stopVocabTimer() {
+    if (vocabTimerInterval) {
+      clearInterval(vocabTimerInterval);
+      vocabTimerInterval = null;
+    }
+  }
+
+  function resetVocabTimerVisual() {
+    vocabTimerEl.classList.remove('warning', 'fade-out');
+    vocabTimerEl.textContent = '10';
+    vocabTimerEl.style.opacity = '';
+    vocabTimerEl.style.transform = '';
+  }
+
+  function startVocabTimer() {
+    stopVocabTimer();
+    vocabRemaining = 10;
+    resetVocabTimerVisual();
+    vocabTimerEl.textContent = String(vocabRemaining);
+
+    vocabTimerInterval = setInterval(() => {
+      if (vocabAnswered) {
+        stopVocabTimer();
+        return;
+      }
+      vocabRemaining -= 1;
+      vocabTimerEl.textContent = String(Math.max(0, vocabRemaining));
+
+      if (vocabRemaining <= 3 && vocabRemaining > 0) {
+        vocabTimerEl.classList.add('warning');
+        vocabTimerEl.classList.remove('fade-out');
+      }
+      if (vocabRemaining <= 0) {
+        vocabTimerEl.classList.add('fade-out');
+        stopVocabTimer();
+        // Timeout = fail
+        checkVocabAnswer(true);
+      }
+    }, 1000);
+  }
+
+  function updateVocabStats() {
+    streakCountEl.textContent = String(vocabStreak);
+    totalCorrectVocabEl.textContent = String(vocabTotalCorrect);
+    totalAttemptedEl.textContent = String(vocabAttempted);
+  }
+
+  function pickRandomVocab() {
+    if (!chineseVocabList.length) return null;
+    const idx = Math.floor(Math.random() * chineseVocabList.length);
+    return chineseVocabList[idx];
+  }
+
+  function showNextVocab() {
+    currentVocab = pickRandomVocab();
+    if (!currentVocab) {
+      vocabMeaningEl.textContent = 'Không có dữ liệu từ vựng.';
+      return;
+    }
+    vocabAnswered = false;
+    vocabResultEl.style.display = 'none';
+    vocabResultEl.className = 'vocab-result';
+    vocabResultEl.innerHTML = '';
+    btnCheckVocab.style.display = 'inline-flex';
+    btnCheckVocab.disabled = false;
+    btnNextVocab.style.display = 'none';
+    vocabHanziInput.value = '';
+    vocabHanziInput.disabled = false;
+    vocabHanziInput.classList.remove('correct-input', 'wrong-input');
+    vocabMeaningEl.textContent = currentVocab.meaning || '—';
+    resetVocabTimerVisual();
+    startVocabTimer();
+    setTimeout(() => vocabHanziInput.focus(), 80);
+  }
+
+  function checkVocabAnswer(fromTimeout) {
+    if (vocabAnswered || !currentVocab) return;
+    vocabAnswered = true;
+    stopVocabTimer();
+
+    const userVal = vocabHanziInput.value;
+    const correct = !fromTimeout && isHanziCorrect(userVal, currentVocab.hanzi);
+    vocabAttempted += 1;
+
+    if (correct) {
+      vocabStreak += 1;
+      vocabTotalCorrect += 1;
+    } else {
+      vocabStreak = 0;
+    }
+    updateVocabStats();
+
+    vocabHanziInput.disabled = true;
+    vocabHanziInput.classList.add(correct ? 'correct-input' : 'wrong-input');
+    btnCheckVocab.style.display = 'none';
+    btnNextVocab.style.display = 'inline-flex';
+
+    const statusText = fromTimeout
+      ? '⏰ Hết giờ — Thất bại'
+      : (correct ? '✓ Chính xác!' : '✗ Sai rồi');
+
+    const exampleHtml = currentVocab.example
+      ? `<div class="vr-row"><span class="vr-label">Ví dụ:</span><span class="vr-value">${currentVocab.example}</span></div>`
+      : '';
+
+    vocabResultEl.className = 'vocab-result ' + (correct ? 'ok' : 'fail');
+    vocabResultEl.innerHTML = `
+      <div class="vr-status">${statusText}</div>
+      <div class="vr-hanzi">${currentVocab.hanzi}</div>
+      <div class="vr-pinyin">/${currentVocab.pinyin || ''}/</div>
+      <div class="vr-row"><span class="vr-label">Từ loại:</span><span class="vr-value">${currentVocab.pos || '—'}</span></div>
+      <div class="vr-row"><span class="vr-label">Nghĩa:</span><span class="vr-value">${currentVocab.meaning || '—'}</span></div>
+      ${exampleHtml}
+      ${!correct && userVal.trim() ? `<div class="vr-row"><span class="vr-label">Bạn viết:</span><span class="vr-value">${userVal.trim()}</span></div>` : ''}
+    `;
+    vocabResultEl.style.display = 'block';
+  }
+
+  async function loadHskLevel(level) {
+    hskLoadStatus.textContent = `Đang tải HSK ${level}...`;
+    document.querySelectorAll('.hsk-level-btn').forEach(b => b.disabled = true);
+    try {
+      const res = await fetch(`https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@6de01c2fa0a2d68ab2d5e487ae095982d9b82ff3/hsk${level}.json`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data) || !data.length) throw new Error('Danh sách trống');
+      chineseVocabList = data;
+      currentHskLevel = level;
+      hskLoadStatus.textContent = '';
+
+      hskLevelScreen.style.display = 'none';
+      chineseVocabScreen.style.display = 'block';
+      headerTitle.textContent = `🇨🇳 Luyện từ vựng HSK ${level}`;
+      headerSubtitle.textContent = `${data.length} từ • Viết Hán tự trong 10 giây`;
+
+      vocabStreak = 0;
+      vocabTotalCorrect = 0;
+      vocabAttempted = 0;
+      updateVocabStats();
+      showNextVocab();
+    } catch (err) {
+      console.error(err);
+      hskLoadStatus.textContent = `Lỗi tải dữ liệu HSK ${level}. Kiểm tra file hsk${level}.json.`;
+      document.querySelectorAll('.hsk-level-btn').forEach(b => b.disabled = false);
+    }
+  }
+
+  function selectChineseMode() {
+    isChineseMode = true;
+    isMcqMode = false;
+    currentMode = 'chinese';
+    modeSelectorScreen.style.display = 'none';
+    setupPanel.style.display = 'none';
+    sessionInfo.style.display = 'none';
+    controlsBar.style.display = 'none';
+    container.style.display = 'none';
+    footer.style.display = 'none';
+    mcqUploadScreen.style.display = 'none';
+    chineseVocabScreen.style.display = 'none';
+    summarySection.classList.remove('show');
+    hourglassBubble.classList.remove('show', 'paused', 'warning');
+    progressBubble.classList.remove('show');
+    calendarPopup.classList.remove('show');
+
+    headerTitle.textContent = '🇨🇳 Luyện từ vựng tiếng Trung';
+    headerSubtitle.textContent = 'Chọn cấp độ HSK để bắt đầu';
+    btnBackMode.style.display = 'inline-flex';
+    hskLevelScreen.style.display = 'block';
+    hskLoadStatus.textContent = '';
+    document.querySelectorAll('.hsk-level-btn').forEach(b => b.disabled = false);
+  }
+
+  btnChooseChinese.addEventListener('click', selectChineseMode);
+
+  document.querySelectorAll('.hsk-level-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const level = parseInt(btn.dataset.level, 10);
+      if (level) loadHskLevel(level);
+    });
+  });
+
+  btnCheckVocab.addEventListener('click', () => checkVocabAnswer(false));
+  btnNextVocab.addEventListener('click', showNextVocab);
+
+  vocabHanziInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !vocabAnswered) {
+      e.preventDefault();
+      checkVocabAnswer(false);
+    } else if (e.key === 'Enter' && vocabAnswered) {
+      e.preventDefault();
+      showNextVocab();
+    }
+  });
+
+  // Patch back button to handle Chinese mode
+  const originalBackHandler = btnBackMode.onclick;
+  btnBackMode.addEventListener('click', () => {
+    stopVocabTimer();
+    isChineseMode = false;
+    chineseVocabList = [];
+    currentVocab = null;
+    hskLevelScreen.style.display = 'none';
+    chineseVocabScreen.style.display = 'none';
+  }, true);
+
 })();
