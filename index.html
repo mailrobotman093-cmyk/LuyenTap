@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>.::Hệ thống học tập tự rèn luyện::.</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@4f893e990573fe6e8ff40d2404914a64a711f79a/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@5bf4a71a542dc25418822daefdda8fcd75fc6989/style.css">
 </head>
 <body>
   <header>
@@ -66,7 +67,98 @@
           <span class="big-mode-title">Tổng quan Internet và E-learning</span>
           <span class="big-mode-desc">Tải file ngân hàng câu hỏi (.txt) • Ngẫu nhiên 50 câu</span>
         </button>
+        <button type="button" id="btnChooseChinese" class="big-mode-btn chinese-mode">
+          <span class="big-mode-icon">
+            <svg class="vocab-icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M8 7h6"></path>
+              <path d="M8 11h4"></path>
+              <path d="m15.5 14.5 4-4 2 2-4 4-2.5.5.5-2.5z"></path>
+            </svg>
+          </span>
+          <span class="big-mode-title">Luyện từ vựng tiếng Trung</span>
+          <span class="big-mode-desc">HSK 1 → 6 • Viết Hán tự từ nghĩa tiếng Việt • 10 giây/từ</span>
+        </button>
       </div>
+    </div>
+  </section>
+
+  <!-- Màn hình chọn cấp độ HSK -->
+  <section id="hskLevelScreen" class="mode-selector-screen" style="display:none;">
+    <div class="mode-selector-card">
+      <h2>🇨🇳 Chọn cấp độ HSK</h2>
+      <p class="mode-subtitle">Chọn cấp độ để bắt đầu luyện viết Hán tự theo nghĩa tiếng Việt. Mỗi từ có 10 giây.</p>
+      <div class="hsk-levels-grid">
+        <button type="button" class="hsk-level-btn" data-level="1">
+          <span class="hsk-num">HSK 1</span>
+          <span class="hsk-count">~500 từ</span>
+        </button>
+        <button type="button" class="hsk-level-btn" data-level="2">
+          <span class="hsk-num">HSK 2</span>
+          <span class="hsk-count">~770 từ</span>
+        </button>
+        <button type="button" class="hsk-level-btn" data-level="3">
+          <span class="hsk-num">HSK 3</span>
+          <span class="hsk-count">~970 từ</span>
+        </button>
+        <button type="button" class="hsk-level-btn" data-level="4">
+          <span class="hsk-num">HSK 4</span>
+          <span class="hsk-count">~1000 từ</span>
+        </button>
+        <button type="button" class="hsk-level-btn" data-level="5">
+          <span class="hsk-num">HSK 5</span>
+          <span class="hsk-count">~1070 từ</span>
+        </button>
+        <button type="button" class="hsk-level-btn" data-level="6">
+          <span class="hsk-num">HSK 6</span>
+          <span class="hsk-count">~1800 từ</span>
+        </button>
+      </div>
+      <p id="hskLoadStatus" class="text-muted mt-3 mb-0" style="font-size:0.9rem;"></p>
+    </div>
+  </section>
+
+  <!-- Khu vực luyện từ vựng tiếng Trung -->
+  <section id="chineseVocabScreen" style="display:none; max-width:720px; margin:1.5rem auto; padding:0 1rem;">
+    <div class="vocab-stats-bar">
+      <div class="vstat">
+        <span class="vstat-label">Đúng liên tiếp</span>
+        <span class="vstat-value" id="streakCount">0</span>
+      </div>
+      <div class="vstat">
+        <span class="vstat-label">Tổng số từ đoán đúng</span>
+        <span class="vstat-value" id="totalCorrectVocab">0</span>
+      </div>
+      <div class="vstat">
+        <span class="vstat-label">Đã làm</span>
+        <span class="vstat-value" id="totalAttempted">0</span>
+      </div>
+    </div>
+
+    <div class="vocab-card" id="vocabCard">
+      <div class="vocab-timer-wrap">
+        <div id="vocabTimer" class="vocab-timer">10</div>
+        <div class="vocab-timer-label">giây</div>
+      </div>
+
+      <div class="vocab-prompt">
+        <div class="vocab-prompt-label">Nghĩa tiếng Việt</div>
+        <div id="vocabMeaning" class="vocab-meaning">—</div>
+      </div>
+
+      <div class="vocab-input-area">
+        <label for="vocabHanziInput" class="vocab-input-label">Nhập Hán tự</label>
+        <input type="text" id="vocabHanziInput" class="form-control form-control-lg vocab-hanzi-input"
+               placeholder="Viết chữ Hán vào đây..." autocomplete="off" spellcheck="false" lang="zh">
+      </div>
+
+      <div class="vocab-actions">
+        <button id="btnCheckVocab" class="btn btn-primary btn-lg px-4">Kiểm tra</button>
+        <button id="btnNextVocab" class="btn btn-success btn-lg px-4" style="display:none;">Từ tiếp theo →</button>
+      </div>
+
+      <div id="vocabResult" class="vocab-result" style="display:none;"></div>
     </div>
   </section>
 
@@ -75,7 +167,10 @@
     <div class="upload-box">
       <h3 id="mcqUploadTitle">Tải lên ngân hàng câu hỏi (.txt)</h3>
       <p>Chọn file định dạng <strong>.txt</strong> theo cấu trúc <em>Câu 1: ... / a. ... / b. ... / c. ... / d. ... / Đáp án: a</em>. Hệ thống sẽ lấy ngẫu nhiên <strong>50 câu</strong> và xáo trộn thứ tự đáp án.</p>
-      <input type="file" id="mcqFileInput" accept=".txt,text/plain">
+      <div class="mb-3">
+        <label for="mcqFileInput" class="form-label fw-semibold">Chọn file ngân hàng câu hỏi</label>
+        <input class="form-control form-control-lg" type="file" id="mcqFileInput" accept=".txt,text/plain">
+      </div>
       <div id="mcqUploadStatus" class="upload-status">Chưa có file nào được chọn.</div>
     </div>
   </section>
@@ -157,6 +252,7 @@
     </div>
   </section>
 
-  <script src="https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@9dda518e542784db3c725afd6131161d6442fba9/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@05a22a7c38d461e757af296f00f49ba631dd8d45/script.js"></script>
 </body>
 </html>
