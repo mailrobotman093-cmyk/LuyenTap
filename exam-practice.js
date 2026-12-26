@@ -352,4 +352,83 @@
   if (btnSubmitExam) {
     btnSubmitExam.addEventListener('click', submitExam);
   }
+
+  // === [FIX] TRẠNG THÁI & DỌN DẸP KHI THOÁT ===
+  let examInProgress = false; // true khi đang làm bài, false khi chưa bắt đầu hoặc đã nộp
+
+  function setHourglassVisible(visible) {
+    if (!examHourglass) return;
+    if (visible) {
+      examHourglass.classList.remove('is-hidden');
+      examHourglass.style.display = 'flex';
+    } else {
+      examHourglass.classList.add('is-hidden');
+      examHourglass.classList.remove('warning');
+      examHourglass.style.display = 'none';
+    }
+  }
+
+  function cleanupExamMode() {
+    clearInterval(examTimerInterval);
+    examTimerInterval = null;
+    examInProgress = false;
+    examSubmitted = false;
+
+    document.body.classList.remove('exam-active', 'exam-in-progress');
+    setHourglassVisible(false);
+
+    if (examPreStartScreen) examPreStartScreen.style.display = 'none';
+    if (examTopBar) examTopBar.style.display = 'none';
+    if (examPaperWrapper) examPaperWrapper.style.display = 'none';
+    if (btnBackMode) btnBackMode.style.display = '';
+  }
+
+  // Khi bấm "Bắt đầu làm bài":
+  function onExamStart() {
+    if (!currentExamData) return;
+    examInProgress = true;
+    examSubmitted = false;
+    document.body.classList.add('exam-active', 'exam-in-progress');
+
+    examPreStartScreen.style.display = 'none';
+    examTopBar.style.display = 'flex';
+    examPaperWrapper.style.display = 'block';
+    btnSubmitExam.disabled = false;
+
+    renderExamPaper(currentExamData);
+    startExamTimer();
+    setHourglassVisible(true);
+  }
+
+  // Khi nộp bài xong: mở lại nút Đổi chủ đề (vẫn dọn đồng hồ nếu thoát)
+  function onExamSubmittedState() {
+    examInProgress = false;
+    examSubmitted = true;
+    document.body.classList.remove('exam-in-progress');
+    clearInterval(examTimerInterval);
+    setHourglassVisible(false);
+    if (btnBackMode) btnBackMode.style.display = 'inline-block';
+  }
+
+  // Chặn thoát nhầm khi đang làm bài + dọn đồng hồ mọi ngả thoát
+  if (btnBackMode) {
+    btnBackMode.addEventListener('click', () => {
+      if (examInProgress && !examSubmitted) {
+        const ok = confirm('Bạn đang làm bài thi (đồng hồ 60 phút đang chạy). Thoát sẽ hủy lượt làm bài hiện tại, bạn chắc chắn chứ?');
+        if (!ok) return;
+      }
+      cleanupExamMode();
+    }, true);
+  }
+
+  window.addEventListener('beforeunload', (e) => {
+    if (examInProgress && !examSubmitted) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+    cleanupExamMode();
+  });
+
+  window.addEventListener('pagehide', cleanupExamMode);
+  window.addEventListener('popstate', cleanupExamMode);
 })();
