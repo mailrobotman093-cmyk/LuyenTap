@@ -11,11 +11,11 @@
   const EXAM_SOURCES = [
     {
       code: 'AI-401',
-      url: 'https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@09938a81463b8d8d02640619cbf1241be86438d5/AI-401.json',
+      url: 'https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@17a76de132b7c3013c328ca10648ea4e43906a2b/AI-401.json',
     },
     {
       code: 'AI-402',
-      url: 'https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@d0da584b7d62ce9f89824025d9e15e8a7f4c5f26/AI-402.json',
+      url: 'https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@970d445177e0ab1c527fc913d3e53786614c9b43/AI-402.json',
     },
   ];
 
@@ -449,6 +449,13 @@
     popup.style.top = `${y + 16}px`;
   }
 
+  function hideVocabPopup() {
+    const popup = $('vocabPopup');
+    if (!popup) return;
+    popup.style.display = 'none';
+    popup.classList.remove('show');
+  }
+
   if (examPaperWrapper) {
     examPaperWrapper.addEventListener('dblclick', async (e) => {
       const selected = (window.getSelection().toString() || '').trim();
@@ -467,12 +474,99 @@
     });
   }
 
+  // Đóng popup khi bấm ra ngoài vùng trống hoặc chính popup
+  document.addEventListener('pointerdown', (e) => {
+    const popup = $('vocabPopup');
+    if (!popup) return;
+    const isVisible = popup.style.display === 'block' || popup.classList.contains('show');
+    if (!isVisible) return;
+
+    if (popup.contains(e.target)) return;
+    hideVocabPopup();
+  });
+
+  // Đóng popup khi nhấn phím Esc
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      hideVocabPopup();
+    }
+  });
+
+  // Đóng popup khi cuộn trang (tùy chọn, giúp tránh popup lơ lửng lệch vị trí)
+  window.addEventListener('scroll', hideVocabPopup, { passive: true });
+
   // === 11. XUẤT PDF (CHỈ LẤY ĐỀ THI, ĐÁP ÁN DẠNG TEXT) ===
-  if (btnExportExamPdf) {
-    btnExportExamPdf.addEventListener('click', () => {
-      window.print();
-    });
+  // === [MODULE: LUYỆN ĐỀ THI] TRANG ĐÁP ÁN & TÊN FILE KHI XUẤT PDF ===
+  function getExamFileSlug() {
+    const rawCode =
+      (currentExamSource && currentExamSource.code) ||
+      (currentExamData && currentExamData.meta && currentExamData.meta.ma_de) ||
+      'de-thi';
+    return String(rawCode).trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
   }
+
+  function renderAnswerSheet(data) {
+    const grid = document.getElementById('examAnswerGrid');
+    const codeEl = document.getElementById('answerSheetCode');
+    if (!grid || !data) return;
+
+    const displayCode =
+      (currentExamSource && currentExamSource.code) ||
+      (data.meta && data.meta.ma_de) ||
+      '---';
+    if (codeEl) codeEl.textContent = displayCode;
+
+    const questions = [];
+    (data.sections || []).forEach((sec) => {
+      (sec.questions || []).forEach((q) => questions.push(q));
+    });
+
+    grid.innerHTML = questions
+      .map(
+        (q) => `
+          <div class="exam-answer-item">
+            <span><strong>Câu ${q.id}:</strong></span>
+            <strong>${q.answer || '-'}</strong>
+          </div>
+        `
+      )
+      .join('');
+  }
+
+// === [FIX] CHỐNG LẶP HỘP THOẠI SAVE AS PDF ===
+let isExportingPdf = false;
+
+if (btnExportExamPdf) {
+  btnExportExamPdf.addEventListener('click', () => {
+    if (!currentExamData || isExportingPdf) return;
+    isExportingPdf = true;
+
+    const originalTitle = document.title;
+    const targetTitle = `luyen-thi-tieng-anh-thpt-${getExamFileSlug()}`;
+    let restored = false;
+
+    const restoreTitle = () => {
+      if (restored) return;
+      restored = true;
+      document.title = originalTitle;
+      window.removeEventListener('afterprint', restoreTitle);
+      // Mở khóa sau 1 nhịp ngắn để tránh click/event dội lại
+      setTimeout(() => {
+        isExportingPdf = false;
+      }, 300);
+    };
+
+    renderAnswerSheet(currentExamData);
+    document.title = targetTitle;
+    window.addEventListener('afterprint', restoreTitle, { once: true });
+
+    requestAnimationFrame(() => {
+      window.print();
+      // Fallback nếu trình duyệt không bắn afterprint
+      setTimeout(restoreTitle, 2000);
+    });
+  });
+}
 
   // === 12. ĐIỀU HƯỚNG & DỌN DẸP SỰ KIỆN ===
   if (btnChooseExam) {
