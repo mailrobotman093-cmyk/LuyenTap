@@ -5,7 +5,9 @@
  * ============================================================================ */
 
 (function () {
-  // === 1. DANH SÁCH ĐỀ THI (dễ dàng thêm AI-403, AI-404... tiền tố AI-4x) ===
+  'use strict';
+
+  // === 1. DANH SÁCH ĐỀ THI (bổ sung thêm AI-403, AI-404... tiền tố AI-4x) ===
   const EXAM_SOURCES = [
     {
       code: 'AI-401',
@@ -17,36 +19,44 @@
     },
   ];
 
+  const EXAM_DURATION_SECONDS = 60 * 60; // 60 phút
+  const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+
   // === 2. TRẠNG THÁI (STATE) CỦA MODULE LUYỆN ĐỀ THI ===
   let currentExamSource = null;
   let currentExamData = null;
   let userAnswers = {};
   let examTimerInterval = null;
-  let examSecondsLeft = 60 * 60; // 60 phút
+  let examSecondsLeft = EXAM_DURATION_SECONDS;
   let examStartTime = null;
   let examHelpCount = 0;
+  let examInProgress = false;
   let examSubmitted = false;
 
   // === 3. THAM CHIẾU DOM ===
   const $ = (id) => document.getElementById(id);
+
   const btnChooseExam = $('btnChooseExam');
   const modeSelectorScreen = $('modeSelectorScreen');
   const btnBackMode = $('btnBackMode');
+
   const examPreStartScreen = $('examPreStartScreen');
   const examSelectedNotice = $('examSelectedNotice');
   const btnExamStart = $('btnExamStart');
   const btnExamReroll = $('btnExamReroll');
+
   const examTopBar = $('examTopBar');
   const examHelpCountEl = $('examHelpCount');
   const btnExportExamPdf = $('btnExportExamPdf');
+
   const examHourglass = $('examHourglass');
   const examTimerText = $('examTimerText');
+
   const examPaperWrapper = $('examPaperWrapper');
   const examSectionsContainer = $('examSectionsContainer');
   const btnSubmitExam = $('btnSubmitExam');
 
   // === 4. HÀM TIỆN ÍCH ===
-  // Lọc bỏ các cụm từ không được phép xuất hiện trong giao diện
   function sanitizeForbiddenPhrases(text) {
     if (!text) return '';
     return String(text)
@@ -54,7 +64,6 @@
       .replace(/đề thi chính thức/gi, 'ĐỀ LUYỆN TẬP');
   }
 
-  // Quy đổi điểm hệ 10 sang hệ chữ GPA (giống chuẩn thang 4.0 phổ biến)
   function convertToGpa(score10) {
     if (score10 >= 8.5) return { letter: 'A', gpa: 4.0, desc: 'Xuất sắc' };
     if (score10 >= 8.0) return { letter: 'B+', gpa: 3.5, desc: 'Giỏi' };
@@ -67,50 +76,167 @@
   }
 
   function formatMMSS(totalSeconds) {
-    const m = Math.floor(totalSeconds / 60);
-    const s = totalSeconds % 60;
+    const safe = Math.max(0, totalSeconds);
+    const m = Math.floor(safe / 60);
+    const s = safe % 60;
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   }
 
-  // === 5. CHỌN ĐỀ NGẪU NHIÊN & TẢI JSON (CHƯA HIỂN THỊ ĐỀ) ===
+  // Chuẩn hóa passage (tránh [object Object] ở câu 26-42)
+  function formatPassageHtml(passage) {
+    if (!passage) return '';
+    if (typeof passage === 'string') return passage;
+
+    if (Array.isArray(passage)) {
+      return passage
+        .map((item) => formatPassageHtml(item))
+        .filter(Boolean)
+        .join('<br><br>');
+    }
+
+    if (typeof passage === 'object') {
+      const parts = [];
+      if (passage.title) parts.push(`<strong>${passage.title}</strong>`);
+      if (Array.isArray(passage.paragraphs)) {
+        parts.push(passage.paragraphs.map((p) => `<p class="mb-2">${p}</p>`).join(''));
+      } else if (typeof passage.text === 'string') {
+        parts.push(passage.text);
+      } else if (typeof passage.content === 'string') {
+        parts.push(passage.content);
+      } else {
+        Object.values(passage).forEach((val) => {
+          if (typeof val === 'string') parts.push(val);
+          else if (Array.isArray(val)) parts.push(val.join('<br><br>'));
+        });
+      }
+      return parts.join('');
+    }
+
+    return String(passage);
+  }
+
+  // === 5. QUẢN LÝ ĐỒNG HỒ CÁT & TRẠNG THÁI THOÁT ===
+  function setHourglassVisible(visible) {
+    if (!examHourglass) return;
+    if (visible) {
+      examHourglass.classList.remove('is-hidden');
+      examHourglass.style.display = 'flex';
+    } else {
+      examHourglass.classList.add('is-hidden');
+      examHourglass.classList.remove('warning');
+      examHourglass.style.display = 'none';
+    }
+  }
+
+  function updateBackButtonLock() {
+    if (!btnBackMode) return;
+    if (examInProgress && !examSubmitted) {
+      btnBackMode.style.display = 'none';
+    } else {
+      btnBackMode.style.display = '';
+    }
+  }
+
+  function cleanupExamMode() {
+    clearInterval(examTimerInterval);
+    examTimerInterval = null;
+    examInProgress = false;
+    examSubmitted = false;
+    userAnswers = {};
+
+    document.body.classList.remove('exam-active', 'exam-in-progress');
+    setHourglassVisible(false);
+
+    if (examPreStartScreen) examPreStartScreen.style.display = 'none';
+    if (examTopBar) examTopBar.style.display = 'none';
+    if (examPaperWrapper) examPaperWrapper.style.display = 'none';
+
+    const popup = $('vocabPopup');
+    if (popup) popup.style.display = 'none';
+
+    updateBackButtonLock();
+  }
+
+  function onExamSubmittedState() {
+    clearInterval(examTimerInterval);
+    examTimerInterval = null;
+    examInProgress = false;
+    examSubmitted = true;
+
+    document.body.classList.remove('exam-in-progress');
+    setHourglassVisible(false);
+    updateBackButtonLock();
+  }
+
+  // === 6. CHỌN ĐỀ NGẪU NHIÊN & TẢI JSON (CHƯA HIỂN THỊ ĐỀ) ===
   function pickRandomExam() {
     const idx = Math.floor(Math.random() * EXAM_SOURCES.length);
     currentExamSource = EXAM_SOURCES[idx];
     currentExamData = null;
     examSubmitted = false;
+    examInProgress = false;
     userAnswers = {};
     examHelpCount = 0;
-    if (examHelpCountEl) examHelpCountEl.textContent = '0';
 
-    btnExamStart.disabled = true;
-    examSelectedNotice.innerHTML = `Hệ thống đã chọn ngẫu nhiên đề có mã số: <strong>${currentExamSource.code}</strong>.<br>Đang tải dữ liệu...`;
+    document.body.classList.remove('exam-active', 'exam-in-progress');
+    setHourglassVisible(false);
+    updateBackButtonLock();
+
+    if (examHelpCountEl) examHelpCountEl.textContent = '0';
+    if (btnExamStart) btnExamStart.disabled = true;
+
+    if (examSelectedNotice) {
+      examSelectedNotice.innerHTML =
+        `Hệ thống đã chọn ngẫu nhiên đề có mã số: <strong>${currentExamSource.code}</strong>.<br>Đang tải dữ liệu...`;
+    }
 
     fetch(currentExamSource.url)
       .then((res) => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
       .then((data) => {
         currentExamData = data;
-        examSelectedNotice.innerHTML = `Đã chọn đề có mã số: <strong>${currentExamSource.code}</strong> (${(data.meta && data.meta.so_cau) || 50} câu).<br>Nhấn <strong>"Bắt đầu làm bài"</strong> để mở đề thi và bắt đầu tính giờ 60 phút.`;
-        btnExamStart.disabled = false;
+        const totalMeta = (data && data.meta && data.meta.so_cau) || 50;
+        if (examSelectedNotice) {
+          examSelectedNotice.innerHTML =
+            `Đã chọn đề có mã số: <strong>${currentExamSource.code}</strong> (${totalMeta} câu).<br>` +
+            `Nhấn <strong>"Bắt đầu làm bài"</strong> để mở đề thi và bắt đầu tính giờ 60 phút.`;
+        }
+        if (btnExamStart) btnExamStart.disabled = false;
       })
       .catch((err) => {
-        examSelectedNotice.innerHTML = `<span style="color:#dc2626;">Không thể tải đề ${currentExamSource.code} (${err.message}). Vui lòng thử lại.</span>`;
+        if (examSelectedNotice) {
+          examSelectedNotice.innerHTML =
+            `<span style="color:#dc2626;">Không thể tải đề ${currentExamSource.code} (${err.message}). Vui lòng thử lại.</span>`;
+        }
       });
   }
 
-  // === 6. RENDER ĐỀ THI (CHỈ GỌI SAU KHI BẤM "BẮT ĐẦU LÀM BÀI") ===
+  // === 7. RENDER ĐỀ THI (BOOTSTRAP RADIO + TEXT PDF + PASSAGE AN TOÀN) ===
   function renderExamPaper(data) {
-    const meta = data.meta || {};
-    $('examMetaTitle').textContent = sanitizeForbiddenPhrases(meta.ten_ky_thi || 'ĐỀ THI THỬ TỐT NGHIỆP THPT');
-    $('examMetaSubject').textContent = sanitizeForbiddenPhrases(meta.mon_thi || 'Môn thi: TIẾNG ANH');
-    $('examMetaTime').textContent = `Thời gian làm bài: ${meta.thoi_gian || '60 phút'}`;
-    // Ưu tiên mã từ nguồn file (AI-401 / AI-402) để tránh nhầm mã bên trong JSON
-    $('examMetaCode').textContent = currentExamSource.code;
+    if (!data || !examSectionsContainer) return;
 
-    const allQuestions = [];
+    const meta = data.meta || {};
+    if ($('examMetaTitle')) {
+      $('examMetaTitle').textContent = sanitizeForbiddenPhrases(
+        meta.ten_ky_thi || 'ĐỀ THI THỬ TỐT NGHIỆP THPT'
+      );
+    }
+    if ($('examMetaSubject')) {
+      $('examMetaSubject').textContent = sanitizeForbiddenPhrases(
+        meta.mon_thi || 'Môn thi: TIẾNG ANH'
+      );
+    }
+    if ($('examMetaTime')) {
+      $('examMetaTime').textContent = `Thời gian làm bài: ${meta.thoi_gian || '60 phút'}`;
+    }
+    if ($('examMetaCode') && currentExamSource) {
+      $('examMetaCode').textContent = currentExamSource.code;
+    }
+
     examSectionsContainer.innerHTML = '';
+    let questionCount = 0;
 
     (data.sections || []).forEach((sec) => {
       const secEl = document.createElement('div');
@@ -123,45 +249,54 @@
         secEl.appendChild(inst);
       }
 
-      if (sec.passage) {
+      const passageHtml = formatPassageHtml(sec.passage);
+      if (passageHtml) {
         const p = document.createElement('div');
         p.className = 'exam-passage';
-        p.innerHTML = sec.passage;
+        p.innerHTML = passageHtml;
         secEl.appendChild(p);
       }
 
       (sec.questions || []).forEach((q) => {
-        allQuestions.push(q);
+        questionCount++;
+        const qId = q.id;
         const qEl = document.createElement('div');
         qEl.className = 'exam-question';
-        qEl.id = `exam-q-${q.id}`;
+        qEl.id = `exam-q-${qId}`;
 
         const stem = document.createElement('div');
         stem.className = 'exam-q-stem';
-        stem.innerHTML = `<strong>Question ${q.id}:</strong> ${q.stem || ''}`;
+        stem.innerHTML = `<strong>Question ${qId}:</strong> ${q.stem || ''}`;
         qEl.appendChild(stem);
 
-        // Bản làm bài trực tuyến (có radio button)
         const optWeb = document.createElement('div');
         optWeb.className = 'exam-options-grid web-only-options';
 
-        // Bản xuất PDF (chỉ text thường, KHÔNG dùng <input type="radio">)
         const optPdf = document.createElement('div');
         optPdf.className = 'pdf-only-options';
 
-        ['A', 'B', 'C', 'D'].forEach((key) => {
+        OPTION_KEYS.forEach((key) => {
           if (!q.options || q.options[key] === undefined) return;
+
+          const inputId = `exam_q_${qId}_${key}`;
           const label = document.createElement('label');
-          label.className = 'exam-option-label';
-          label.dataset.qid = q.id;
+          label.className = 'exam-option-label form-check';
+          label.setAttribute('for', inputId);
+          label.dataset.qid = qId;
           label.dataset.opt = key;
 
           const radio = document.createElement('input');
           radio.type = 'radio';
-          radio.name = `exam_q_${q.id}`;
+          radio.className = 'form-check-input';
+          radio.id = inputId;
+          radio.name = `exam_q_${qId}`;
           radio.value = key;
+
           radio.addEventListener('change', () => {
-            userAnswers[q.id] = key;
+            userAnswers[qId] = key;
+            optWeb.querySelectorAll('.exam-option-label').forEach((el) => {
+              el.classList.toggle('is-selected', el === label);
+            });
           });
 
           const textSpan = document.createElement('span');
@@ -184,37 +319,41 @@
       examSectionsContainer.appendChild(secEl);
     });
 
-    $('examTotalQLabel').textContent = allQuestions.length;
+    if ($('examTotalQLabel')) {
+      $('examTotalQLabel').textContent = String(questionCount);
+    }
   }
 
-  // === 7. ĐẾM NGƯỢC 60 PHÚT ===
+  // === 8. ĐẾM NGƯỢC 60 PHÚT ===
   function startExamTimer() {
     clearInterval(examTimerInterval);
-    examSecondsLeft = 60 * 60;
+    examSecondsLeft = EXAM_DURATION_SECONDS;
     examStartTime = new Date();
-    examTimerText.textContent = formatMMSS(examSecondsLeft);
-    examHourglass.classList.remove('warning');
-    examHourglass.style.display = 'flex';
+
+    if (examTimerText) examTimerText.textContent = formatMMSS(examSecondsLeft);
+    if (examHourglass) examHourglass.classList.remove('warning');
+    setHourglassVisible(true);
 
     examTimerInterval = setInterval(() => {
       examSecondsLeft--;
-      examTimerText.textContent = formatMMSS(Math.max(0, examSecondsLeft));
-      if (examSecondsLeft <= 300) {
+      if (examTimerText) examTimerText.textContent = formatMMSS(examSecondsLeft);
+
+      if (examSecondsLeft <= 300 && examHourglass) {
         examHourglass.classList.add('warning');
       }
+
       if (examSecondsLeft <= 0) {
-        clearInterval(examTimerInterval);
         submitExam();
       }
     }, 1000);
   }
 
-  // === 8. CHẤM ĐIỂM HỆ 10 & QUY ĐỔI GPA ===
+  // === 9. CHẤM ĐIỂM HỆ 10 & QUY ĐỔI GPA ===
   function submitExam() {
     if (examSubmitted || !currentExamData) return;
-    examSubmitted = true;
-    clearInterval(examTimerInterval);
-    btnSubmitExam.disabled = true;
+
+    onExamSubmittedState();
+    if (btnSubmitExam) btnSubmitExam.disabled = true;
 
     let total = 0;
     let done = 0;
@@ -232,15 +371,19 @@
         if (qEl) {
           qEl.querySelectorAll('.exam-option-label').forEach((lbl) => {
             const opt = lbl.dataset.opt;
+            lbl.classList.remove('correct', 'wrong');
             if (opt === q.answer) lbl.classList.add('correct');
             else if (opt === chosen && !isCorrect) lbl.classList.add('wrong');
           });
 
+          const existingExp = qEl.querySelector('.exam-explanation');
+          if (existingExp) existingExp.remove();
+
           const exp = document.createElement('div');
           exp.className = 'exam-explanation';
-          const reason = (q.why && q.why[q.answer]) ? q.why[q.answer] : '';
+          const reason = q.why && q.why[q.answer] ? q.why[q.answer] : '';
           const evidence = q.evidence ? `<div><em>Dẫn chứng:</em> ${q.evidence}</div>` : '';
-          exp.innerHTML = `<strong>Đáp án đúng: ${q.answer}</strong>${reason ? ' — ' + reason : ''}${evidence}`;
+          exp.innerHTML = `<strong>Đáp án đúng: ${q.answer}</strong>${reason ? ` — ${reason}` : ''}${evidence}`;
           qEl.appendChild(exp);
         }
       });
@@ -249,33 +392,42 @@
     const score10 = total > 0 ? Number(((correct / total) * 10).toFixed(2)) : 0;
     const gpaInfo = convertToGpa(score10);
     const endTime = new Date();
-    const minutesSpent = examStartTime ? Math.max(1, Math.round((endTime - examStartTime) / 60000)) : 0;
+    const minutesSpent = examStartTime
+      ? Math.max(1, Math.round((endTime - examStartTime) / 60000))
+      : 0;
     const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
 
-    // Hiển thị vào khu vực tổng kết có sẵn trong index.html
     const summary = $('summarySection');
     if (summary) {
       summary.style.display = 'block';
-      $('gradeDisplay').textContent = `${gpaInfo.letter} (${gpaInfo.gpa.toFixed(1)})`;
-      $('gradeDesc').textContent = `${gpaInfo.desc} • Tổng số lần sử dụng trợ giúp: ${examHelpCount}`;
-      $('startTime').textContent = examStartTime ? examStartTime.toLocaleTimeString('vi-VN') : '-';
-      $('endTime').textContent = endTime.toLocaleTimeString('vi-VN');
-      $('totalTime').textContent = `${minutesSpent} phút`;
-      $('avgTimePerQuestion').textContent = total > 0 ? `${Math.round((minutesSpent * 60) / total)}s` : '-';
-      $('score10Display').textContent = score10.toFixed(2);
-      $('gpaDisplay').textContent = gpaInfo.gpa.toFixed(1);
-      $('totalDone').textContent = `${done}/${total}`;
-      $('totalCorrect').textContent = correct;
-      $('totalWrong').textContent = done - correct;
-      $('percent').textContent = `${percent}%`;
+      if ($('gradeDisplay')) $('gradeDisplay').textContent = `${gpaInfo.letter} (${gpaInfo.gpa.toFixed(1)})`;
+      if ($('gradeDesc')) {
+        $('gradeDesc').textContent =
+          `${gpaInfo.desc} • Tổng số lần sử dụng trợ giúp: ${examHelpCount}`;
+      }
+      if ($('startTime')) {
+        $('startTime').textContent = examStartTime ? examStartTime.toLocaleTimeString('vi-VN') : '-';
+      }
+      if ($('endTime')) $('endTime').textContent = endTime.toLocaleTimeString('vi-VN');
+      if ($('totalTime')) $('totalTime').textContent = `${minutesSpent} phút`;
+      if ($('avgTimePerQuestion')) {
+        $('avgTimePerQuestion').textContent = total > 0 ? `${Math.round((minutesSpent * 60) / total)}s` : '-';
+      }
+      if ($('score10Display')) $('score10Display').textContent = score10.toFixed(2);
+      if ($('gpaDisplay')) $('gpaDisplay').textContent = gpaInfo.gpa.toFixed(1);
+      if ($('totalDone')) $('totalDone').textContent = `${done}/${total}`;
+      if ($('totalCorrect')) $('totalCorrect').textContent = String(correct);
+      if ($('totalWrong')) $('totalWrong').textContent = String(Math.max(0, done - correct));
+      if ($('percent')) $('percent').textContent = `${percent}%`;
+
       const engStats = $('englishOnlyStats');
       if (engStats) engStats.style.display = 'none';
+
       summary.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
-  // === 9. TÍNH NĂNG DỊCH (DOUBLE-CLICK) & ĐẾM TRỢ GIÚP ===
-  // Nếu muốn dùng lại hàm dịch cũ trong script.js, thay thế thân hàm translateWord bên dưới.
+  // === 10. DỊCH DOUBLE-CLICK & ĐẾM TRỢ GIÚP ===
   async function translateWord(word) {
     if (typeof window.translateText === 'function') {
       return await window.translateText(word);
@@ -283,7 +435,9 @@
     const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(word)}`;
     const res = await fetch(url);
     const data = await res.json();
-    return (data && data[0] && data[0][0] && data[0][0][0]) ? data[0][0][0] : 'Không tìm thấy nghĩa';
+    return data && data[0] && data[0][0] && data[0][0][0]
+      ? data[0][0][0]
+      : 'Không tìm thấy nghĩa';
   }
 
   function showVocabPopup(x, y, html) {
@@ -291,8 +445,8 @@
     if (!popup) return;
     popup.innerHTML = html;
     popup.style.display = 'block';
-    popup.style.left = Math.min(window.innerWidth - 260, Math.max(12, x)) + 'px';
-    popup.style.top = (y + 16) + 'px';
+    popup.style.left = `${Math.min(window.innerWidth - 260, Math.max(12, x))}px`;
+    popup.style.top = `${y + 16}px`;
   }
 
   if (examPaperWrapper) {
@@ -313,22 +467,20 @@
     });
   }
 
-  // === 10. XUẤT PDF (CHỈ LẤY NỘI DUNG ĐỀ THI, ĐÁP ÁN DẠNG TEXT) ===
+  // === 11. XUẤT PDF (CHỈ LẤY ĐỀ THI, ĐÁP ÁN DẠNG TEXT) ===
   if (btnExportExamPdf) {
     btnExportExamPdf.addEventListener('click', () => {
       window.print();
     });
   }
 
-  // === 11. GẮN SỰ KIỆN ĐIỀU HƯỚNG ===
+  // === 12. ĐIỀU HƯỚNG & DỌN DẸP SỰ KIỆN ===
   if (btnChooseExam) {
     btnChooseExam.addEventListener('click', () => {
+      cleanupExamMode();
       if (modeSelectorScreen) modeSelectorScreen.style.display = 'none';
       if (btnBackMode) btnBackMode.style.display = 'inline-block';
-      examPreStartScreen.style.display = 'block';
-      examPaperWrapper.style.display = 'none';
-      examTopBar.style.display = 'none';
-      examHourglass.style.display = 'none';
+      if (examPreStartScreen) examPreStartScreen.style.display = 'block';
       pickRandomExam();
     });
   }
@@ -340,10 +492,17 @@
   if (btnExamStart) {
     btnExamStart.addEventListener('click', () => {
       if (!currentExamData) return;
-      examPreStartScreen.style.display = 'none';
-      examTopBar.style.display = 'flex';
-      examPaperWrapper.style.display = 'block';
-      btnSubmitExam.disabled = false;
+
+      examInProgress = true;
+      examSubmitted = false;
+      document.body.classList.add('exam-active', 'exam-in-progress');
+      updateBackButtonLock();
+
+      if (examPreStartScreen) examPreStartScreen.style.display = 'none';
+      if (examTopBar) examTopBar.style.display = 'flex';
+      if (examPaperWrapper) examPaperWrapper.style.display = 'block';
+      if (btnSubmitExam) btnSubmitExam.disabled = false;
+
       renderExamPaper(currentExamData);
       startExamTimer();
     });
@@ -353,72 +512,20 @@
     btnSubmitExam.addEventListener('click', submitExam);
   }
 
-  // === [FIX] TRẠNG THÁI & DỌN DẸP KHI THOÁT ===
-  let examInProgress = false; // true khi đang làm bài, false khi chưa bắt đầu hoặc đã nộp
-
-  function setHourglassVisible(visible) {
-    if (!examHourglass) return;
-    if (visible) {
-      examHourglass.classList.remove('is-hidden');
-      examHourglass.style.display = 'flex';
-    } else {
-      examHourglass.classList.add('is-hidden');
-      examHourglass.classList.remove('warning');
-      examHourglass.style.display = 'none';
-    }
-  }
-
-  function cleanupExamMode() {
-    clearInterval(examTimerInterval);
-    examTimerInterval = null;
-    examInProgress = false;
-    examSubmitted = false;
-
-    document.body.classList.remove('exam-active', 'exam-in-progress');
-    setHourglassVisible(false);
-
-    if (examPreStartScreen) examPreStartScreen.style.display = 'none';
-    if (examTopBar) examTopBar.style.display = 'none';
-    if (examPaperWrapper) examPaperWrapper.style.display = 'none';
-    if (btnBackMode) btnBackMode.style.display = '';
-  }
-
-  // Khi bấm "Bắt đầu làm bài":
-  function onExamStart() {
-    if (!currentExamData) return;
-    examInProgress = true;
-    examSubmitted = false;
-    document.body.classList.add('exam-active', 'exam-in-progress');
-
-    examPreStartScreen.style.display = 'none';
-    examTopBar.style.display = 'flex';
-    examPaperWrapper.style.display = 'block';
-    btnSubmitExam.disabled = false;
-
-    renderExamPaper(currentExamData);
-    startExamTimer();
-    setHourglassVisible(true);
-  }
-
-  // Khi nộp bài xong: mở lại nút Đổi chủ đề (vẫn dọn đồng hồ nếu thoát)
-  function onExamSubmittedState() {
-    examInProgress = false;
-    examSubmitted = true;
-    document.body.classList.remove('exam-in-progress');
-    clearInterval(examTimerInterval);
-    setHourglassVisible(false);
-    if (btnBackMode) btnBackMode.style.display = 'inline-block';
-  }
-
-  // Chặn thoát nhầm khi đang làm bài + dọn đồng hồ mọi ngả thoát
   if (btnBackMode) {
-    btnBackMode.addEventListener('click', () => {
-      if (examInProgress && !examSubmitted) {
-        const ok = confirm('Bạn đang làm bài thi (đồng hồ 60 phút đang chạy). Thoát sẽ hủy lượt làm bài hiện tại, bạn chắc chắn chứ?');
-        if (!ok) return;
-      }
-      cleanupExamMode();
-    }, true);
+    btnBackMode.addEventListener(
+      'click',
+      (e) => {
+        if (examInProgress && !examSubmitted) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          alert('Bạn đang làm bài thi. Vui lòng nộp bài trước khi đổi chủ đề.');
+          return;
+        }
+        cleanupExamMode();
+      },
+      true
+    );
   }
 
   window.addEventListener('beforeunload', (e) => {
