@@ -81,6 +81,7 @@
 .exam-paper-header {
   display: flex;
   justify-content: space-between;
+  gap: 1.5rem;
   text-align: center;
   margin-bottom: 0.75rem;
 }
@@ -281,29 +282,54 @@ body:not(.exam-active) .exam-hourglass-left,
 
 /* ==================== CẤU HÌNH IN / XUẤT PDF ==================== */
 @media print {
-  body * { visibility: hidden; }
-  #examPaper, #examPaper * { visibility: visible; }
-  #examPaper {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    border: none;
-    box-shadow: none;
-    padding: 0;
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
   }
-  /* Ẩn hoàn toàn radio button khi xuất PDF, thay bằng text thường */
-  .web-only-options,
-  .exam-explanation,
-  .exam-hourglass-left,
+
+  /* Ẩn hẳn khỏi luồng layout, không để lại khoảng trống */
+  header,
   .exam-top-bar,
-  .no-print {
+  .exam-hourglass-left,
+  .exam-submit-bar,
+  .no-print,
+  #vocabPopup,
+  #summarySection,
+  .modal-overlay {
     display: none !important;
   }
+
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .exam-paper-wrapper {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #examPaper {
+    position: static !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Radio -> text thuần khi xuất PDF */
+  .web-only-options,
+  .exam-explanation {
+    display: none !important;
+  }
+
   .pdf-only-options {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.25rem 1.25rem;
-    padding-left: 1rem;
+    padding-left: 0.25rem;
   }
 }
