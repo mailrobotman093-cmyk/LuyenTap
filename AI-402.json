@@ -1,0 +1,1019 @@
+{
+  "meta": {
+    "bo_giao_duc": "BỘ GIÁO DỤC VÀ ĐÀO TẠO",
+    "ten_ky_thi": "ĐỀ THI THỬ TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG",
+    "mon_thi": "Môn thi: TIẾNG ANH",
+    "thoi_gian": "60 phút, không kể thời gian phát đề",
+    "ma_de": "402",
+    "so_cau": 50
+  },
+  "sections": [
+    {
+      "section_id": 1,
+      "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best completes each of the following exchanges.",
+      "passage": null,
+      "questions": [
+        {
+          "id": 1,
+          "stem": "David and Laura are talking about public transport.\n- David: \"I believe using buses and trains more often helps reduce traffic jams.\"\n- Laura: \"__________. They can carry many passengers at once.\"",
+          "options": {
+            "A": "I don't agree with you",
+            "B": "You're completely wrong",
+            "C": "I share your view",
+            "D": "That's not true at all"
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai vì câu theo sau (\"They can carry many passengers at once.\") thể hiện sự đồng tình, không thể nói \"Tôi không đồng ý với bạn\".",
+            "B": "Sai vì mang nghĩa bác bỏ hoàn toàn ý kiến của David, mâu thuẫn với lý lẽ ủng hộ ở câu sau.",
+            "C": "Đúng vì \"I share your view\" nghĩa là \"Tôi đồng quan điểm với bạn\", hoàn toàn phù hợp với lời giải thích ủng hộ phương tiện công cộng ngay sau đó.",
+            "D": "Sai vì mang nghĩa phủ nhận gay gắt (\"Điều đó hoàn toàn không đúng\"), trái ngược với ngữ cảnh."
+          },
+          "evidence": "Câu bổ sung \"They can carry many passengers at once.\" chứng minh Laura đồng ý với quan điểm của David."
+        },
+        {
+          "id": 2,
+          "stem": "Ben is talking to Anna on Friday afternoon.\n- Ben: \"Why don't we go cycling in the park tomorrow morning?\"\n- Anna: \"__________\"",
+          "options": {
+            "A": "Yes, I did.",
+            "B": "Sounds good to me.",
+            "C": "You're welcome.",
+            "D": "Never mind."
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì \"Yes, I did.\" dùng để trả lời câu hỏi Yes/No ở thì quá khứ đơn, không dùng cho lời đề nghị \"Why don't we...\".",
+            "B": "Đúng vì \"Sounds good to me.\" (Nghe hay đấy.) là cách đáp lại tự nhiên khi đồng ý với một lời rủ/đề nghị.",
+            "C": "Sai vì \"You're welcome.\" dùng để đáp lại lời cảm ơn.",
+            "D": "Sai vì \"Never mind.\" dùng để đáp lại lời xin lỗi hoặc thể hiện điều gì đó không đáng bận tâm."
+          },
+          "evidence": "Cấu trúc đưa ra lời đề nghị \"Why don't we + V?\" cần lời chấp nhận hoặc từ chối phù hợp."
+        }
+      ]
+    },
+    {
+      "section_id": 2,
+      "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of stress in each of the following questions.",
+      "passage": null,
+      "questions": [
+        {
+          "id": 3,
+          "stem": "",
+          "options": {
+            "A": "dangerous",
+            "B": "confident",
+            "C": "popular",
+            "D": "expensive"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì \"dangerous\" có phiên âm UK/US là /ˈdeɪndʒərəs/, trọng âm rơi vào âm tiết thứ 1.",
+            "B": "Sai vì \"confident\" có phiên âm UK /ˈkɒnfɪdənt/, US /ˈkɑːnfɪdənt/, trọng âm rơi vào âm tiết thứ 1.",
+            "C": "Sai vì \"popular\" có phiên âm UK /ˈpɒpjələ(r)/, US /ˈpɑːpjələr/, trọng âm rơi vào âm tiết thứ 1.",
+            "D": "Đúng vì \"expensive\" có phiên âm UK/US là /ɪkˈspensɪv/, trọng âm rơi vào âm tiết thứ 2, khác với 3 từ còn lại."
+          },
+          "evidence": "Trọng âm của \"expensive\" là âm tiết thứ 2; \"dangerous\", \"confident\", \"popular\" đều có trọng âm ở âm tiết thứ 1."
+        },
+        {
+          "id": 4,
+          "stem": "",
+          "options": {
+            "A": "decide",
+            "B": "accept",
+            "C": "travel",
+            "D": "receive"
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai vì \"decide\" có phiên âm UK/US là /dɪˈsaɪd/, trọng âm rơi vào âm tiết thứ 2.",
+            "B": "Sai vì \"accept\" có phiên âm UK/US là /əkˈsept/, trọng âm rơi vào âm tiết thứ 2.",
+            "C": "Đúng vì \"travel\" có phiên âm UK/US là /ˈtrævl/, trọng âm rơi vào âm tiết thứ 1, khác với 3 từ còn lại.",
+            "D": "Sai vì \"receive\" có phiên âm UK/US là /rɪˈsiːv/, trọng âm rơi vào âm tiết thứ 2."
+          },
+          "evidence": "Trọng âm của \"travel\" là âm tiết thứ 1; \"decide\", \"accept\", \"receive\" đều có trọng âm ở âm tiết thứ 2."
+        }
+      ]
+    },
+    {
+      "section_id": 3,
+      "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+      "passage": null,
+      "questions": [
+        {
+          "id": 5,
+          "stem": "",
+          "options": {
+            "A": "cl<u>ea</u>n",
+            "B": "br<u>ea</u>d",
+            "C": "sp<u>ea</u>k",
+            "D": "t<u>ea</u>m"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì \"clean\" có phiên âm UK/US là /kliːn/, phần gạch chân \"ea\" phát âm là /iː/.",
+            "B": "Đúng vì \"bread\" có phiên âm UK/US là /bred/, phần gạch chân \"ea\" phát âm là /e/, khác với âm /iː/ ở 3 từ còn lại.",
+            "C": "Sai vì \"speak\" có phiên âm UK/US là /spiːk/, phần gạch chân \"ea\" phát âm là /iː/.",
+            "D": "Sai vì \"team\" có phiên âm UK/US là /tiːm/, phần gạch chân \"ea\" phát âm là /iː/."
+          },
+          "evidence": "Phần gạch chân \"ea\" trong \"bread\" phát âm là /e/, còn lại đều phát âm là /iː/."
+        },
+        {
+          "id": 6,
+          "stem": "",
+          "options": {
+            "A": "<u>ch</u>air",
+            "B": "<u>ch</u>eese",
+            "C": "<u>ch</u>ild",
+            "D": "s<u>ch</u>ool"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì \"chair\" có phiên âm UK /tʃeə(r)/, US /tʃer/, phần gạch chân \"ch\" phát âm là /tʃ/.",
+            "B": "Sai vì \"cheese\" có phiên âm UK/US là /tʃiːz/, phần gạch chân \"ch\" phát âm là /tʃ/.",
+            "C": "Sai vì \"child\" có phiên âm UK/US là /tʃaɪld/, phần gạch chân \"ch\" phát âm là /tʃ/.",
+            "D": "Đúng vì \"school\" có phiên âm UK/US là /skuːl/, phần gạch chân \"ch\" phát âm là /k/, khác với âm /tʃ/ ở 3 từ còn lại."
+          },
+          "evidence": "Phần gạch chân \"ch\" trong \"school\" phát âm là /k/, còn lại đều phát âm là /tʃ/."
+        }
+      ]
+    },
+    {
+      "section_id": 4,
+      "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word CLOSEST in meaning to the underlined word in each of the following questions.",
+      "passage": null,
+      "questions": [
+        {
+          "id": 7,
+          "stem": "The new library provides a <u>quiet</u> space for students to study after school.",
+          "options": {
+            "A": "noisy",
+            "B": "crowded",
+            "C": "modern",
+            "D": "peaceful"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì \"noisy\" nghĩa là ồn ào, trái nghĩa với \"quiet\" (yên tĩnh).",
+            "B": "Sai vì \"crowded\" nghĩa là đông đúc, không đồng nghĩa với \"quiet\".",
+            "C": "Sai vì \"modern\" nghĩa là hiện đại, nói về phong cách/thời đại chứ không nói về mức độ yên tĩnh.",
+            "D": "Đúng vì \"peaceful\" nghĩa là yên bình, tĩnh lặng, đồng nghĩa với \"quiet\" trong ngữ cảnh không gian học tập ở thư viện."
+          },
+          "evidence": "Ngữ cảnh \"study after school\" trong thư viện xác nhận \"quiet\" = \"peaceful\" (yên tĩnh)."
+        },
+        {
+          "id": 8,
+          "stem": "Volunteers worked together to <u>assist</u> the elderly residents during the heavy storm.",
+          "options": {
+            "A": "forget",
+            "B": "blame",
+            "C": "help",
+            "D": "avoid"
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai vì \"forget\" nghĩa là quên.",
+            "B": "Sai vì \"blame\" nghĩa là đổ lỗi.",
+            "C": "Đúng vì \"assist\" nghĩa là hỗ trợ, giúp đỡ, đồng nghĩa hoàn toàn với \"help\".",
+            "D": "Sai vì \"avoid\" nghĩa là né tránh."
+          },
+          "evidence": "Động từ \"assist\" tương đương trực tiếp với \"help\"."
+        }
+      ]
+    },
+    {
+      "section_id": 5,
+      "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+      "passage": null,
+      "questions": [
+        {
+          "id": 9,
+          "stem": "Before the official announcement was made, someone on the team <u>let the cat out of the bag</u> about the new product.",
+          "options": {
+            "A": "revealed the plan",
+            "B": "kept it a secret",
+            "C": "discussed the details",
+            "D": "spread the news"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì \"revealed the plan\" (tiết lộ kế hoạch) đồng nghĩa với thành ngữ \"let the cat out of the bag\".",
+            "B": "Đúng vì thành ngữ \"let the cat out of the bag\" nghĩa là tiết lộ bí mật, trái nghĩa hoàn toàn với \"kept it a secret\" (giữ bí mật điều đó).",
+            "C": "Sai vì \"discussed the details\" (thảo luận chi tiết) không phải trái nghĩa trực tiếp của việc làm lộ bí mật.",
+            "D": "Sai vì \"spread the news\" (lan truyền tin tức) gần nghĩa với việc làm lộ thông tin."
+          },
+          "evidence": "Thành ngữ: \"let the cat out of the bag\" = reveal a secret by accident or carelessness."
+        },
+        {
+          "id": 10,
+          "stem": "The company reported a <u>substantial</u> rise in sales during the final quarter of the year.",
+          "options": {
+            "A": "minor",
+            "B": "huge",
+            "C": "rapid",
+            "D": "steady"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì \"substantial\" nghĩa là đáng kể, lớn về số lượng/mức độ; trái nghĩa với \"minor\" (nhỏ, không đáng kể).",
+            "B": "Sai vì \"huge\" (to lớn) gần nghĩa với \"substantial\".",
+            "C": "Sai vì \"rapid\" (nhanh chóng) mô tả tốc độ, không trái nghĩa với mức độ lớn/nhỏ.",
+            "D": "Sai vì \"steady\" (ổn định) không phải trái nghĩa của \"substantial\"."
+          },
+          "evidence": "Tính từ \"substantial\" (lớn, đáng kể) đối lập với \"minor\" (nhỏ, ít)."
+        }
+      ]
+    },
+    {
+      "section_id": 6,
+      "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions.",
+      "passage": null,
+      "questions": [
+        {
+          "id": 11,
+          "stem": "That was __________ movie I have ever watched in my entire life.",
+          "options": {
+            "A": "the most interesting",
+            "B": "more interesting",
+            "C": "most interesting",
+            "D": "interesting as"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì cụm \"I have ever watched in my entire life\" đi với so sánh nhất của tính từ dài: \"the most + adj\".",
+            "B": "Sai vì \"more interesting\" là so sánh hơn (cần \"than\"), không phù hợp với cấu trúc \"ever watched\".",
+            "C": "Sai vì so sánh nhất đứng trước danh từ xác định bắt buộc phải có mạo từ \"the\".",
+            "D": "Sai cấu trúc ngữ pháp (thiếu \"as\" đứng trước tính từ trong so sánh ngang bằng và không hợp nghĩa)."
+          },
+          "evidence": "Cấu trúc so sánh nhất với tính từ dài: the most + adj + N + S + have/has ever + V3/ed."
+        },
+        {
+          "id": 12,
+          "stem": "She will send you an email __________.",
+          "options": {
+            "A": "until she will finish the report",
+            "B": "after she had finished the report",
+            "C": "when she finished the report",
+            "D": "as soon as she finishes the report"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì trong mệnh đề trạng ngữ chỉ thời gian diễn tả tương lai không dùng \"will\".",
+            "B": "Sai thì vì quá khứ hoàn thành \"had finished\" không phối hợp với tương lai đơn \"will send\".",
+            "C": "Sai thì vì quá khứ đơn \"finished\" không phối hợp với tương lai đơn \"will send\".",
+            "D": "Đúng vì mệnh đề chính ở thì tương lai đơn (\"will send\") phối hợp với mệnh đề chỉ thời gian ở thì hiện tại đơn (\"as soon as she finishes\")."
+          },
+          "evidence": "Quy tắc phối hợp thì: S + will + V + as soon as/when/after + S + V(s/es)."
+        },
+        {
+          "id": 13,
+          "stem": "New bike lanes were painted across the city, __________ cyclists a safer way to commute.",
+          "options": {
+            "A": "offering",
+            "B": "offer",
+            "C": "offered",
+            "D": "to offering"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì mệnh đề phân từ hiện tại (V-ing) đứng sau dấu phẩy diễn tả kết quả của mệnh đề chính (\"which offers cyclists a safer way...\"), mang nghĩa chủ động.",
+            "B": "Sai vì động từ nguyên thể \"offer\" không thể đứng sau dấu phẩy để nối hai mệnh đề như vậy.",
+            "C": "Sai vì quá khứ phân từ \"offered\" mang nghĩa bị động, trong khi chủ ngữ ngầm hiểu (việc kẻ làn đường xe đạp) chủ động mang lại sự an toàn cho người đi xe đạp.",
+            "D": "Sai cấu trúc vì \"to\" chỉ mục đích phải đi với V nguyên thể (\"to offer\"), không đi với \"offering\"."
+          },
+          "evidence": "Rút gọn mệnh đề quan hệ không xác định bổ nghĩa cho cả mệnh đề trước ở dạng chủ động: ..., V-ing."
+        },
+        {
+          "id": 14,
+          "stem": "Thousands of __________ filled the stadium to watch the final match between the two national teams.",
+          "options": {
+            "A": "viewers",
+            "B": "spectators",
+            "C": "passengers",
+            "D": "pedestrians"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì \"viewers\" là khán giả xem chương trình qua truyền hình hoặc mạng Internet.",
+            "B": "Đúng vì \"spectators\" là khán giả xem trực tiếp các sự kiện thể thao tại sân vận động.",
+            "C": "Sai vì \"passengers\" là hành khách đi tàu xe, máy bay.",
+            "D": "Sai vì \"pedestrians\" là người đi bộ trên đường phố."
+          },
+          "evidence": "Cụm từ \"filled the stadium to watch the final match\" xác định chính xác từ \"spectators\"."
+        },
+        {
+          "id": 15,
+          "stem": "Mark spends all weekend on the sofa watching TV and eating snacks; he has become a real __________.",
+          "options": {
+            "A": "early bird",
+            "B": "couch potato",
+            "C": "bookworm",
+            "D": "dark horse"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì \"early bird\" chỉ người có thói quen dậy sớm.",
+            "B": "Đúng vì thành ngữ \"couch potato\" chỉ người lười vận động, suốt ngày nằm/ngồi trên ghế sô pha xem TV và ăn vặt.",
+            "C": "Sai vì \"bookworm\" chỉ người mê đọc sách (mọt sách).",
+            "D": "Sai vì \"dark horse\" chỉ nhân vật bí ẩn bất ngờ giành chiến thắng hoặc gây ngạc nhiên."
+          },
+          "evidence": "Định nghĩa \"couch potato\" = a person who watches a lot of television and does not have an active life."
+        },
+        {
+          "id": 16,
+          "stem": "Most students in our class go to school by __________ bus every morning.",
+          "options": {
+            "A": "a",
+            "B": "an",
+            "C": "the",
+            "D": "Ø (no article)"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì không dùng mạo từ \"a\" sau giới từ \"by\" chỉ phương tiện giao thông.",
+            "B": "Sai vì không dùng mạo từ \"an\" trước danh từ \"bus\" hoặc trong cụm \"by + phương tiện\".",
+            "C": "Sai vì cụm cố định \"by + phương tiện giao thông\" không dùng mạo từ \"the\".",
+            "D": "Đúng vì khi diễn đạt đi lại bằng phương tiện giao thông nói chung với giới từ \"by\", ta dùng mạo từ rỗng (\"by bus\")."
+          },
+          "evidence": "Cụm giới từ cố định: by bus / by train / by car (không có mạo từ)."
+        },
+        {
+          "id": 17,
+          "stem": "My brother is very proud __________ the medal he won at the regional swimming competition.",
+          "options": {
+            "A": "of",
+            "B": "at",
+            "C": "for",
+            "D": "with"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì tính từ \"proud\" luôn đi kèm với giới từ \"of\" (tự hào về điều gì).",
+            "B": "Sai vì \"proud\" không đi với giới từ \"at\".",
+            "C": "Sai vì \"proud\" không đi với giới từ \"for\".",
+            "D": "Sai vì \"proud\" không đi với giới từ \"with\"."
+          },
+          "evidence": "Cấu trúc cố định: be proud of somebody/something."
+        },
+        {
+          "id": 18,
+          "stem": "Please remember __________ the front door before you leave the house tonight.",
+          "options": {
+            "A": "locking",
+            "B": "lock",
+            "C": "locked",
+            "D": "to lock"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì \"remember + V-ing\" diễn tả việc nhớ lại một sự việc đã xảy ra trong quá khứ, không phù hợp với hành động chưa xảy ra (\"before you leave the house tonight\").",
+            "B": "Sai ngữ pháp vì sau \"remember\" không dùng động từ nguyên thể không \"to\".",
+            "C": "Sai ngữ pháp vì sau \"remember\" không dùng quá khứ phân từ \"locked\".",
+            "D": "Đúng vì \"remember + to V\" diễn tả việc nhớ phải làm một nhiệm vụ nào đó ở hiện tại hoặc tương lai."
+          },
+          "evidence": "Cấu trúc: remember to do something = đừng quên làm việc gì."
+        },
+        {
+          "id": 19,
+          "stem": "The students have completed their science project, __________?",
+          "options": {
+            "A": "don't they",
+            "B": "didn't they",
+            "C": "haven't they",
+            "D": "aren't they"
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai vì trợ động từ \"don't\" dùng cho thì hiện tại đơn, không phải hiện tại hoàn thành.",
+            "B": "Sai vì trợ động từ \"didn't\" dùng cho thì quá khứ đơn.",
+            "C": "Đúng vì mệnh đề chính ở dạng khẳng định thì hiện tại hoàn thành (\"have completed\"), chủ ngữ số nhiều \"The students\" thay bằng \"they\", nên câu hỏi đuôi là \"haven't they\".",
+            "D": "Sai vì trợ động từ \"aren't\" dùng khi động từ chính là \"are\"."
+          },
+          "evidence": "Quy tắc câu hỏi đuôi với thì hiện tại hoàn thành: S + have + V3/ed, haven't + S?"
+        },
+        {
+          "id": 20,
+          "stem": "Strong winds quickly __________ the thick fog, allowing the planes to take off safely.",
+          "options": {
+            "A": "dispersed",
+            "B": "disposed",
+            "C": "disputed",
+            "D": "displaced"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì \"disperse\" nghĩa là làm tan biến, xua tan (sương mù, khói, đám đông).",
+            "B": "Sai vì \"dispose\" (loại bỏ, vứt bỏ) thường đi với giới từ \"of\" (\"dispose of something\") và không dùng với gió làm tan sương mù.",
+            "C": "Sai vì \"dispute\" nghĩa là tranh cãi, phản bác một thông tin hay vấn đề.",
+            "D": "Sai vì \"displace\" nghĩa là thay thế vị trí hoặc buộc người/vật rời khỏi nơi ở/chỗ đứng vốn có, không dùng cho hiện tượng sương mù tan biến."
+          },
+          "evidence": "Kết hợp từ chuẩn: wind disperses fog/smoke (gió thổi tan sương mù/khói)."
+        },
+        {
+          "id": 21,
+          "stem": "She always tries to __________ an effort to arrive at meetings ten minutes early.",
+          "options": {
+            "A": "make",
+            "B": "do",
+            "C": "take",
+            "D": "give"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì cụm từ cố định (collocation) là \"make an effort\" (cố gắng, nỗ lực).",
+            "B": "Sai vì không dùng động từ \"do\" với danh từ \"an effort\".",
+            "C": "Sai vì \"take effort\" không đi kèm mạo từ \"an\" và không dùng trong cấu trúc \"take an effort to do sth\".",
+            "D": "Sai vì không có cụm từ \"give an effort\"."
+          },
+          "evidence": "Cụm từ cố định: make an effort to do something."
+        },
+        {
+          "id": 22,
+          "stem": "Peter __________ dinner in the kitchen when the phone suddenly rang.",
+          "options": {
+            "A": "cooks",
+            "B": "is cooking",
+            "C": "was cooking",
+            "D": "has cooked"
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai vì thì hiện tại đơn \"cooks\" không phối hợp với mốc quá khứ \"when the phone suddenly rang\".",
+            "B": "Sai vì thì hiện tại tiếp diễn \"is cooking\" không dùng cho hành động trong quá khứ.",
+            "C": "Đúng vì thì quá khứ tiếp diễn \"was cooking\" diễn tả một hành động đang diễn ra thì có hành động khác ở quá khứ đơn (\"rang\") xen vào.",
+            "D": "Sai vì thì hiện tại hoàn thành \"has cooked\" không phối hợp với mệnh đề quá khứ đơn \"when the phone suddenly rang\"."
+          },
+          "evidence": "Cấu trúc phối hợp thì: S + was/were + V-ing + when + S + V2/ed."
+        },
+        {
+          "id": 23,
+          "stem": "English __________ as an official language in several countries around the world.",
+          "options": {
+            "A": "speaks",
+            "B": "spoke",
+            "C": "is speaking",
+            "D": "is spoken"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì \"English\" là ngôn ngữ, không thể tự thực hiện hành động \"nói\" (cần thể bị động).",
+            "B": "Sai cả về thể (cần bị động) lẫn thì (đây là sự thật hiển nhiên ở hiện tại, không phải quá khứ).",
+            "C": "Sai vì \"is speaking\" là thì hiện tại tiếp diễn ở dạng chủ động.",
+            "D": "Đúng vì câu diễn tả sự thật ở hiện tại và chủ ngữ \"English\" chịu tác động của hành động, nên dùng bị động hiện tại đơn \"is spoken\"."
+          },
+          "evidence": "Cấu trúc câu bị động ở thì hiện tại đơn: S + am/is/are + V3/ed."
+        },
+        {
+          "id": 24,
+          "stem": "Could you please __________ the music a little? It is too loud and I am trying to study.",
+          "options": {
+            "A": "turn down",
+            "B": "turn on",
+            "C": "put off",
+            "D": "look after"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì cụm động từ \"turn down\" nghĩa là vặn nhỏ âm lượng, khớp với lý do \"It is too loud\".",
+            "B": "Sai vì \"turn on\" nghĩa là bật lên, mâu thuẫn với việc nhạc đang quá to.",
+            "C": "Sai vì \"put off\" nghĩa là trì hoãn.",
+            "D": "Sai vì \"look after\" nghĩa là chăm sóc."
+          },
+          "evidence": "Cụm động từ: turn down (the volume/music) = vặn nhỏ âm thanh."
+        },
+        {
+          "id": 25,
+          "stem": "The city council is looking for a __________ solution to the growing waste problem.",
+          "options": {
+            "A": "create",
+            "B": "creative",
+            "C": "creativity",
+            "D": "creatively"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì \"create\" là động từ, không thể đứng giữa mạo từ \"a\" và danh từ \"solution\" để bổ nghĩa cho \"solution\".",
+            "B": "Đúng vì vị trí trước danh từ \"solution\" cần một tính từ bổ nghĩa; \"creative\" nghĩa là sáng tạo.",
+            "C": "Sai vì \"creativity\" là danh từ không đếm được, không phù hợp với cấu trúc \"a + ___ + solution\".",
+            "D": "Sai vì \"creatively\" là trạng từ, không dùng để bổ nghĩa trực tiếp cho danh từ \"solution\"."
+          },
+          "evidence": "Trật tự từ trong cụm danh từ: mạo từ (a) + tính từ (creative) + danh từ (solution)."
+        }
+      ]
+    },
+    {
+      "section_id": 7,
+      "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+      "passage": {
+        "paragraphs": [
+          "As cities continue to grow, green spaces are becoming increasingly hard to find. Many residents living in high-rise apartments feel disconnected from nature. (26) ________, a growing number of people are turning balconies, rooftops, and small courtyards into thriving gardens. In (27) ________, you do not need a large backyard to grow fresh herbs, lettuce, or tomatoes. Even a sunny windowsill can hold several pots (28) ________ produce food throughout the year.",
+          "Urban gardening offers far more than just homegrown vegetables. Spending thirty minutes watering plants or pulling weeds helps reduce stress after a long day at work. Moreover, neighbourhood gardens bring residents together. While one neighbour shares gardening tips, (29) ________ brings homemade compost or extra seeds. By working side by side, city dwellers (30) ________ stronger community bonds and make their neighbourhoods greener, healthier places to live."
+        ],
+        "source": "Original passage drafted for practice"
+      },
+      "questions": [
+        {
+          "id": 26,
+          "stem": "",
+          "options": {
+            "A": "Therefore",
+            "B": "For example",
+            "C": "Moreover",
+            "D": "However"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì \"Therefore\" chỉ kết quả logic, trong khi việc cư dân biến ban công thành vườn là hành động đối lập với thực trạng thiếu không gian xanh và mất kết nối với thiên nhiên.",
+            "B": "Sai vì \"For example\" dùng để nêu ví dụ minh họa cho việc mất kết nối với thiên nhiên, không phù hợp với ý tiếp theo.",
+            "C": "Sai vì \"Moreover\" dùng để bổ sung thêm một ý cùng chiều về việc thiếu mảng xanh/mất kết nối.",
+            "D": "Đúng vì \"However\" (Tuy nhiên) tạo sự tương phản hợp lý giữa việc cảm thấy xa cách thiên nhiên và xu hướng tích cực tự trồng vườn ngay tại ban công, sân thượng."
+          },
+          "evidence": "Đối lập giữa câu \"feel disconnected from nature\" và \"a growing number of people are turning balconies... into thriving gardens\"."
+        },
+        {
+          "id": 27,
+          "stem": "",
+          "options": {
+            "A": "silence",
+            "B": "advance",
+            "C": "vain",
+            "D": "fact"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì \"In silence\" nghĩa là trong im lặng, vô nghĩa trong ngữ cảnh này.",
+            "B": "Sai vì \"In advance\" nghĩa là trước (về thời gian), không phù hợp nghĩa của câu.",
+            "C": "Sai vì \"In vain\" nghĩa là vô ích, không có kết quả, trái với ý khẳng định hoàn toàn có thể trồng rau ở không gian nhỏ.",
+            "D": "Đúng vì \"In fact\" nghĩa là trên thực tế/thực ra là, dùng để làm rõ và nhấn mạnh ý ở câu trước."
+          },
+          "evidence": "Cụm từ cố định phù hợp ngữ cảnh: \"In fact, you do not need a large backyard...\""
+        },
+        {
+          "id": 28,
+          "stem": "",
+          "options": {
+            "A": "who",
+            "B": "whom",
+            "C": "which",
+            "D": "whose"
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai vì \"who\" chỉ thay thế cho danh từ chỉ người.",
+            "B": "Sai vì \"whom\" chỉ thay thế cho danh từ chỉ người ở vị trí tân ngữ.",
+            "C": "Đúng vì \"which\" thay thế cho danh từ chỉ vật \"several pots\" và đóng vai trò chủ ngữ của động từ \"produce\".",
+            "D": "Sai vì \"whose\" diễn tả sự sở hữu và phải đứng trước một danh từ."
+          },
+          "evidence": "Danh từ đứng trước chỗ trống là vật (\"several pots\"), đứng trước động từ (\"produce\")."
+        },
+        {
+          "id": 29,
+          "stem": "",
+          "options": {
+            "A": "another",
+            "B": "many",
+            "C": "several",
+            "D": "both"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì \"another\" (một người khác) là đại từ số ít, khớp với chủ ngữ tương ứng \"one neighbour\" và động từ số ít \"brings\".",
+            "B": "Sai ngữ pháp vì \"many\" là đại từ số nhiều, không thể đi với động từ chia ngôi thứ ba số ít \"brings\".",
+            "C": "Sai ngữ pháp vì \"several\" là đại từ số nhiều, không thể đi với động từ \"brings\".",
+            "D": "Sai ngữ pháp vì \"both\" là đại từ số nhiều, không thể đi với động từ \"brings\"."
+          },
+          "evidence": "Động từ \"brings\" chia số ít xác nhận chỉ có đại từ số ít \"another\" là đúng."
+        },
+        {
+          "id": 30,
+          "stem": "",
+          "options": {
+            "A": "refuse",
+            "B": "foster",
+            "C": "pause",
+            "D": "erase"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì \"refuse\" nghĩa là từ chối, không kết hợp hợp lý với \"community bonds\".",
+            "B": "Đúng vì \"foster\" nghĩa là nuôi dưỡng, thúc đẩy, tạo dựng; cụm \"foster stronger community bonds\" (thắt chặt tình gắn kết cộng đồng) là kết hợp từ chuẩn xác.",
+            "C": "Sai vì \"pause\" nghĩa là tạm dừng, trái nghĩa với ngữ cảnh tích cực.",
+            "D": "Sai vì \"erase\" nghĩa là xóa bỏ, trái ngược hoàn toàn với mục đích làm khu dân cư gắn bó hơn."
+          },
+          "evidence": "Kết hợp từ chuẩn: foster community bonds (nuôi dưỡng/xây dựng mối gắn kết cộng đồng)."
+        }
+      ]
+    },
+    {
+      "section_id": 8,
+      "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the questions from 31 to 35.",
+      "passage": {
+        "paragraphs": [
+          "When people hear the word \"bee\", they often think of a painful sting and try to stay away. However, these tiny insects play a vital role in keeping our planet healthy. Without them, the world's food supply would face serious trouble.",
+          "Bees are among nature's busiest pollinators. As they fly from flower to flower looking for nectar, tiny grains of pollen stick to their bodies. When the insects land on another blossom, some of that pollen rubs off, allowing the plant to produce fruit. Because of this process, bees are essential for farming, and people rely on them to grow apples, almonds, and tomatoes.",
+          "Unfortunately, bee populations have been declining in recent years. One major reason is the widespread use of harmful chemicals in farming, which can poison bees or weaken their immune systems. In addition, the expansion of cities destroys meadows and wildflower fields, leaving bees with fewer places to live and feed.",
+          "The good news is that ordinary people can take simple steps to protect these essential creatures. Planting native flowers in gardens or on balconies provides bees with safe sources of food. Choosing organic produce whenever possible also reduces the demand for dangerous pesticides. By protecting bees today, we are protecting our own future."
+        ],
+        "source": "Original passage drafted for practice"
+      },
+      "questions": [
+        {
+          "id": 31,
+          "stem": "What is the passage mainly about?",
+          "options": {
+            "A": "The most painful insects found in rural areas",
+            "B": "The importance of bees and ways to protect them",
+            "C": "How farmers build modern honey factories",
+            "D": "The history of organic farming around the world"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì chi tiết vết đốt của ong chỉ được nhắc thoáng qua ở câu mở đầu nhằm dẫn dắt vào vai trò thật sự của loài ong.",
+            "B": "Đúng vì toàn bài nêu rõ vai trò thiết yếu của loài ong đối với nguồn thực phẩm (đoạn 1–2), thực trạng suy giảm và nguyên nhân (đoạn 3), và các biện pháp đơn giản để bảo vệ ong (đoạn 4).",
+            "C": "Sai vì bài văn không hề đề cập đến việc xây dựng nhà máy sản xuất mật ong.",
+            "D": "Sai vì nông sản hữu cơ chỉ là một gợi ý nhỏ ở đoạn 4, không phải lịch sử nông nghiệp hữu cơ thế giới."
+          },
+          "evidence": "Đoạn 1–2: \"play a vital role in keeping our planet healthy\", \"essential for farming\"; Đoạn 4: \"ordinary people can take simple steps to protect these essential creatures.\""
+        },
+        {
+          "id": 32,
+          "stem": "The word \"declining\" in paragraph 3 is closest in meaning to __________.",
+          "options": {
+            "A": "decreasing",
+            "B": "expanding",
+            "C": "improving",
+            "D": "appearing"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì \"declining\" (suy giảm về số lượng) đồng nghĩa hoàn toàn với \"decreasing\" (giảm đi).",
+            "B": "Sai vì \"expanding\" (mở rộng, tăng lên) trái nghĩa với \"declining\".",
+            "C": "Sai vì \"improving\" (cải thiện) trái với sắc thái tiêu cực của \"Unfortunately\" ở đầu câu.",
+            "D": "Sai vì \"appearing\" (xuất hiện) không liên quan đến nghĩa sụt giảm."
+          },
+          "evidence": "Đoạn 3: \"Unfortunately, bee populations have been declining in recent years.\""
+        },
+        {
+          "id": 33,
+          "stem": "The word \"them\" in paragraph 2 refers to __________.",
+          "options": {
+            "A": "bees",
+            "B": "grains of pollen",
+            "C": "people",
+            "D": "almonds and tomatoes"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì trong mệnh đề \"bees are essential for farming, and people rely on them to grow apples, almonds, and tomatoes\", đại từ tân ngữ \"them\" thay thế trực tiếp cho danh từ \"bees\".",
+            "B": "Sai vì \"grains of pollen\" nằm ở câu thứ hai trước đó, không phải đối tượng mà con người nói chung phụ thuộc trực tiếp trong câu cuối đoạn.",
+            "C": "Sai vì \"people\" chính là chủ ngữ của động từ \"rely on\" trong cùng mệnh đề.",
+            "D": "Sai vì \"almonds and tomatoes\" là kết quả được trồng nhờ có ong, không thể thay thế bằng \"them\" đứng trước cụm \"to grow apples, almonds, and tomatoes\"."
+          },
+          "evidence": "Đoạn 2: \"Because of this process, bees are essential for farming, and people rely on them to grow apples, almonds, and tomatoes.\""
+        },
+        {
+          "id": 34,
+          "stem": "According to paragraph 3, what is one major cause of the drop in bee populations?",
+          "options": {
+            "A": "Growing native flowers on city balconies",
+            "B": "The widespread use of harmful farming chemicals",
+            "C": "Supermarkets refusing to sell organic food",
+            "D": "Farmers planting too many apple trees"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì việc trồng hoa bản địa ở ban công là giải pháp bảo vệ ong nêu ở đoạn 4.",
+            "B": "Đúng vì đoạn 3 khẳng định một nguyên nhân lớn là việc sử dụng tràn lan các hóa chất độc hại trong nông nghiệp.",
+            "C": "Sai vì bài văn không nhắc tới việc siêu thị từ chối bán thực phẩm hữu cơ.",
+            "D": "Sai vì bài văn không nêu việc trồng quá nhiều cây táo là nguyên nhân làm giảm đàn ong."
+          },
+          "evidence": "Đoạn 3: \"One major reason is the widespread use of harmful chemicals in farming, which can poison bees or weaken their immune systems.\""
+        },
+        {
+          "id": 35,
+          "stem": "Which of the following is NOT true, according to the passage?",
+          "options": {
+            "A": "Urban expansion reduces the places where bees can live and feed.",
+            "B": "Bees help plants produce fruit by moving pollen between blossoms.",
+            "C": "Choosing organic produce increases the demand for dangerous pesticides.",
+            "D": "Ordinary people can help bees by planting native flowers."
+          },
+          "answer": "C",
+          "why": {
+            "A": "Đúng theo bài (không chọn) vì đoạn 3 nêu rõ sự mở rộng đô thị phá hủy đồng cỏ và cánh đồng hoa dại, khiến ong có ít nơi sống và kiếm ăn hơn.",
+            "B": "Đúng theo bài (không chọn) vì đoạn 2 mô tả ong mang phấn hoa từ bông hoa này sang bông hoa khác giúp cây tạo quả.",
+            "C": "Sai so với bài (chọn đáp án này) vì đoạn 4 khẳng định chọn nông sản hữu cơ giúp giảm (\"reduces\") nhu cầu sử dụng thuốc trừ sâu nguy hiểm, không phải làm tăng (\"increases\").",
+            "D": "Đúng theo bài (không chọn) vì đoạn 4 khuyên trồng hoa bản địa trong vườn hoặc trên ban công để cung cấp nguồn thức ăn an toàn cho ong."
+          },
+          "evidence": "Đoạn 4: \"Choosing organic produce whenever possible also reduces the demand for dangerous pesticides.\""
+        }
+      ]
+    },
+    {
+      "section_id": 9,
+      "instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the questions from 36 to 42.",
+      "passage": {
+        "paragraphs": [
+          "In many industries, remote work has shifted from a rare privilege to a common arrangement. Because remote work removes stressful travel to the office, it allows employees to save time and enjoy more moments with their families. For instance, parents can drop their children off at school without rushing to catch an early bus. Surveys also indicate that workers who avoid crowded trains and traffic jams often report higher job satisfaction.",
+          "However, workplace psychologists warn that this trend carries hidden challenges. When the office and the home share the same space, employees can struggle to draw a clear boundary between work and personal life. Some feel pressured to reply to emails late at night, which can gradually lead to exhaustion. Furthermore, prolonged isolation from colleagues may erode team spirit and make it harder for new staff to learn through informal conversations. Without casual chats over coffee, employees may also feel less connected to the company's wider mission.",
+          "Managers also hold mixed views on the issue. Those who favour remote setups point out that digital tools allow teams to collaborate across different cities and even countries, widening the pool of talent a company can hire. Conversely, others worry that productivity may dip slightly without face-to-face supervision. Creative brainstorming, they argue, often flows more naturally when people gather around a physical table rather than stare at small boxes on a laptop screen. In addition, some leaders find it difficult to mentor junior workers purely through video calls.",
+          "Rather than choosing strictly between full-time office attendance and permanent remote work, many organisations are now experimenting with a hybrid model. Under this approach, employees spend two or three days a week at the office and work remotely for the remainder. Early feedback suggests that this compromise captures the best of both worlds, though experts note that its long-term success depends on clear rules and regular communication. Nevertheless, flexible arrangements appear likely to remain a lasting feature of modern employment."
+        ],
+        "source": "Original passage drafted for practice"
+      },
+      "questions": [
+        {
+          "id": 36,
+          "stem": "What is the passage mainly about?",
+          "options": {
+            "A": "Reasons why daily commuting causes severe health issues",
+            "B": "The advantages, drawbacks, and emerging compromise of remote work",
+            "C": "Digital software tools required to start an online business",
+            "D": "Why managers should forbid employees from working at home"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai vì việc đi làm hằng ngày chỉ là một chi tiết so sánh nhỏ ở đoạn 1, không phải trọng tâm cả bài.",
+            "B": "Đúng vì đoạn 1 trình bày lợi ích của làm việc từ xa, đoạn 2–3 bàn về các thách thức và quan điểm trái chiều, còn đoạn 4 giới thiệu mô hình kết hợp (hybrid) như một giải pháp dung hòa.",
+            "C": "Sai vì bài đọc không liệt kê các phần mềm hay hướng dẫn khởi nghiệp trực tuyến.",
+            "D": "Sai vì bài đọc trình bày góc nhìn cân bằng và mô hình linh hoạt chứ không kêu gọi cấm làm việc tại nhà."
+          },
+          "evidence": "Bố cục 4 đoạn: Lợi ích (đoạn 1), thách thức tâm lý và quản lý (đoạn 2–3), và giải pháp mô hình hybrid \"captures the best of both worlds\" (đoạn 4)."
+        },
+        {
+          "id": 37,
+          "stem": "The word \"it\" in paragraph 1 refers to __________.",
+          "options": {
+            "A": "a rare privilege",
+            "B": "the office",
+            "C": "remote work",
+            "D": "an early bus"
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai vì \"a rare privilege\" thuộc câu trước đó, không phải chủ thể xóa bỏ việc đi lại căng thẳng và giúp nhân viên tiết kiệm thời gian.",
+            "B": "Sai vì văn phòng (\"the office\") là nơi nhân viên phải di chuyển tới, trái nghĩa với việc loại bỏ quãng đường đi tới văn phòng.",
+            "C": "Đúng vì \"remote work\" là chủ ngữ duy nhất trong mệnh đề trước và là nguyên nhân giúp nhân viên tiết kiệm thời gian, gần gũi gia đình hơn.",
+            "D": "Sai vì \"an early bus\" xuất hiện ở câu sau đó."
+          },
+          "evidence": "Đoạn 1: \"Because remote work removes stressful travel to the office, it allows employees to save time and enjoy more moments with their families.\""
+        },
+        {
+          "id": 38,
+          "stem": "The word \"gradually\" in paragraph 2 is closest in meaning to __________.",
+          "options": {
+            "A": "suddenly",
+            "B": "completely",
+            "C": "loudly",
+            "D": "slowly"
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì \"suddenly\" (đột ngột) trái nghĩa với \"gradually\" (dần dần).",
+            "B": "Sai vì \"completely\" nghĩa là hoàn toàn, khác nghĩa với tiến trình từ từ.",
+            "C": "Sai vì \"loudly\" nghĩa là ầm ĩ, không liên quan đến ngữ cảnh kiệt sức.",
+            "D": "Đúng vì \"gradually\" nghĩa là dần dần, từng bước qua thời gian, đồng nghĩa sát nhất với \"slowly\"."
+          },
+          "evidence": "Đoạn 2: \"Some feel pressured to reply to emails late at night, which can gradually lead to exhaustion.\""
+        },
+        {
+          "id": 39,
+          "stem": "According to paragraph 2, why might working from home make it difficult for new staff to learn?",
+          "options": {
+            "A": "They are never given company laptops or emails.",
+            "B": "They are forbidden from contacting their managers at night.",
+            "C": "Offices refuse to pay for internet connections at home.",
+            "D": "Being isolated from colleagues limits informal conversations."
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì thông tin này không xuất hiện trong bài.",
+            "B": "Sai vì đoạn 2 ngược lại nói nhiều nhân viên cảm thấy áp lực phải trả lời email vào đêm khuya.",
+            "C": "Sai vì bài đọc không đề cập đến chi phí đường truyền internet.",
+            "D": "Đúng vì đoạn 2 nêu trực tiếp việc cách biệt kéo dài với đồng nghiệp khiến nhân viên mới khó học hỏi qua các cuộc trò chuyện không chính thức."
+          },
+          "evidence": "Đoạn 2: \"Furthermore, prolonged isolation from colleagues may erode team spirit and make it harder for new staff to learn through informal conversations.\""
+        },
+        {
+          "id": 40,
+          "stem": "Which of the following is NOT true, according to the passage?",
+          "options": {
+            "A": "Digital tools enable companies to recruit employees from wider geographical areas.",
+            "B": "Remote workers sometimes feel obligated to respond to work messages late at night.",
+            "C": "Every manager agrees that creative brainstorming works better over laptop screens.",
+            "D": "Under a hybrid model, staff divide their week between the office and remote locations."
+          },
+          "answer": "C",
+          "why": {
+            "A": "Đúng theo bài (không chọn) vì đoạn 3 nêu công cụ số giúp các nhóm hợp tác xuyên thành phố, quốc gia và mở rộng nguồn nhân tài tuyển dụng.",
+            "B": "Đúng theo bài (không chọn) vì đoạn 2 nêu một số nhân viên cảm thấy bị áp lực phải trả lời email vào đêm muộn.",
+            "C": "Sai so với bài (chọn đáp án này) vì đoạn 3 nêu rõ nhiều nhà quản lý trái lại cho rằng hoạt động động não sáng tạo diễn ra tự nhiên hơn khi ngồi trực tiếp quanh một chiếc bàn thay vì nhìn vào màn hình laptop.",
+            "D": "Đúng theo bài (không chọn) vì đoạn 4 giải thích mô hình hybrid cho phép nhân viên làm 2–3 ngày tại văn phòng và thời gian còn lại làm từ xa."
+          },
+          "evidence": "Đoạn 3: \"Creative brainstorming, they argue, often flows more naturally when people gather around a physical table rather than stare at small boxes on a laptop screen.\""
+        },
+        {
+          "id": 41,
+          "stem": "The word \"erode\" in paragraph 2 is closest in meaning to __________.",
+          "options": {
+            "A": "weaken",
+            "B": "strengthen",
+            "C": "create",
+            "D": "celebrate"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì \"erode\" nghĩa là làm xói mòn, suy yếu dần theo thời gian, đồng nghĩa sát nhất với \"weaken\".",
+            "B": "Sai vì \"strengthen\" (củng cố, làm mạnh lên) trái nghĩa với \"erode\".",
+            "C": "Sai vì \"create\" nghĩa là tạo ra, không khớp với nghĩa xói mòn tinh thần đồng đội.",
+            "D": "Sai vì \"celebrate\" nghĩa là ăn mừng, hoàn toàn sai ngữ cảnh."
+          },
+          "evidence": "Đoạn 2: \"Furthermore, prolonged isolation from colleagues may erode team spirit...\""
+        },
+        {
+          "id": 42,
+          "stem": "Which of the following can be inferred from the passage?",
+          "options": {
+            "A": "Full-time office work will completely disappear from all industries within two years.",
+            "B": "Employees who work remotely never experience exhaustion or stress.",
+            "C": "Traditional companies refuse to use any digital tools for team meetings.",
+            "D": "The hybrid model cannot guarantee long-term success without proper guidelines and communication."
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai vì không có thông tin nào dự đoán văn phòng truyền thống sẽ biến mất hoàn toàn trong vòng hai năm.",
+            "B": "Sai vì trái ngược trực tiếp với đoạn 2 (nhân viên làm việc từ xa có thể dần rơi vào tình trạng kiệt sức).",
+            "C": "Sai vì đoạn 3 xác nhận các công cụ số đang được sử dụng cho hợp tác và gọi video.",
+            "D": "Đúng vì đoạn 4 nêu rõ các chuyên gia lưu ý thành công lâu dài của mô hình hybrid phụ thuộc vào quy tắc rõ ràng và giao tiếp thường xuyên; suy ra nếu thiếu các yếu tố này thì không thể đảm bảo thành công lâu dài."
+          },
+          "evidence": "Đoạn 4: \"...though experts note that its long-term success depends on clear rules and regular communication.\""
+        }
+      ]
+    },
+    {
+      "section_id": 10,
+      "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+      "passage": null,
+      "questions": [
+        {
+          "id": 43,
+          "stem": "Liam finished his presentation. Immediately after that, the power went out.",
+          "options": {
+            "A": "Hardly had Liam finished his presentation when the power went out.",
+            "B": "Only after the power went out did Liam finish his presentation.",
+            "C": "Not until the power went out did Liam finish his presentation.",
+            "D": "Were Liam to finish his presentation, the power would go out."
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng vì cấu trúc đảo ngữ \"Hardly + had + S + V3/ed + when + S + V2/ed\" diễn tả hai hành động xảy ra nối tiếp ngay lập tức: Liam vừa kết thúc bài thuyết trình thì mất điện.",
+            "B": "Sai nghĩa vì đảo ngược trình tự thời gian (chỉ sau khi mất điện thì Liam mới thuyết trình xong).",
+            "C": "Sai nghĩa vì mang nghĩa mãi đến khi mất điện Liam mới hoàn thành bài thuyết trình.",
+            "D": "Sai cấu trúc và nghĩa vì đây là đảo ngữ câu điều kiện loại 2 diễn tả giả định không có thật ở hiện tại."
+          },
+          "evidence": "Cấu trúc đảo ngữ chỉ sự nối tiếp tức thời: Hardly + had + S + V3/ed + when + S + V2/ed."
+        },
+        {
+          "id": 44,
+          "stem": "Tom doesn't have enough money. He can't buy that laptop.",
+          "options": {
+            "A": "If Tom had enough money, he couldn't buy that laptop.",
+            "B": "If Tom had enough money, he can buy that laptop.",
+            "C": "If Tom had enough money, he could buy that laptop.",
+            "D": "If Tom has enough money, he could buy that laptop."
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai nghĩa vì kết quả phải là khẳng định \"could buy\" (có thể mua được).",
+            "B": "Sai cấu trúc câu điều kiện loại 2 vì mệnh đề chính dùng \"can\" thay vì \"could\".",
+            "C": "Đúng vì cả hai câu gốc đều là thực tế ở hiện tại, khi giả định ngược lại phải dùng câu điều kiện loại 2: \"If + S + V2/ed, S + could + V\".",
+            "D": "Sai cấu trúc vì mệnh đề điều kiện chia hiện tại đơn \"has\" không phối hợp với \"could\" theo quy tắc câu điều kiện loại 2."
+          },
+          "evidence": "Câu điều kiện loại 2 diễn tả giả định trái với sự thật hiện tại: If + S + V2/ed, S + would/could + V."
+        }
+      ]
+    },
+    {
+      "section_id": 11,
+      "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of the following questions.",
+      "passage": null,
+      "questions": [
+        {
+          "id": 45,
+          "stem": "All of the teachers <u>were</u> asked to share <u>his</u> feedback on <u>the</u> new textbook <u>before</u> Monday.",
+          "options": {
+            "A": "were",
+            "B": "his",
+            "C": "the",
+            "D": "before"
+          },
+          "answer": "B",
+          "why": {
+            "A": "Sai (phần này đúng ngữ pháp) vì chủ ngữ số nhiều \"All of the teachers\" đi với động từ bị động số nhiều \"were\".",
+            "B": "Đúng (lỗi cần sửa) vì tính từ sở hữu số ít \"his\" không hòa hợp với danh từ số nhiều \"All of the teachers\"; phải sửa thành \"their\".",
+            "C": "Sai (phần này đúng ngữ pháp) vì mạo từ xác định \"the\" đứng trước \"new textbook\" đã xác định rõ ràng.",
+            "D": "Sai (phần này đúng ngữ pháp) vì giới từ \"before\" dùng chuẩn xác trước mốc thời gian \"Monday\"."
+          },
+          "evidence": "Sự hòa hợp giữa danh từ số nhiều và tính từ sở hữu: All of the teachers -> their feedback."
+        },
+        {
+          "id": 46,
+          "stem": "My sister <u>travels</u> to <u>Japan</u> for an international <u>conference</u> <u>two months ago</u>.",
+          "options": {
+            "A": "travels",
+            "B": "Japan",
+            "C": "conference",
+            "D": "two months ago"
+          },
+          "answer": "A",
+          "why": {
+            "A": "Đúng (lỗi cần sửa) vì cụm trạng ngữ chỉ thời gian trong quá khứ \"two months ago\" bắt buộc chia động từ ở thì quá khứ đơn; sửa \"travels\" thành \"travelled\" (hoặc \"traveled\" theo Anh-Mỹ).",
+            "B": "Sai (phần này đúng ngữ pháp) vì tên quốc gia \"Japan\" viết hoa và không cần mạo từ.",
+            "C": "Sai (phần này đúng ngữ pháp) vì danh từ đếm được số ít \"conference\" đi hợp lý sau \"an international\".",
+            "D": "Sai (phần này đúng ngữ pháp) vì cụm \"two months ago\" diễn đạt chuẩn xác mốc thời gian quá khứ."
+          },
+          "evidence": "Dấu hiệu thì quá khứ đơn: \"two months ago\" yêu cầu động từ chia V2/ed (travelled)."
+        },
+        {
+          "id": 47,
+          "stem": "The <u>newly</u> launched hybrid car is <u>designed</u> to be <u>economic</u> in its consumption of <u>fuel</u>.",
+          "options": {
+            "A": "newly",
+            "B": "designed",
+            "C": "economic",
+            "D": "fuel"
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai (phần này đúng ngữ pháp) vì trạng từ \"newly\" bổ nghĩa chuẩn xác cho phân từ \"launched\".",
+            "B": "Sai (phần này đúng ngữ pháp) vì dạng bị động \"is designed to be\" hoàn toàn đúng cấu trúc.",
+            "C": "Đúng (lỗi cần sửa) vì tính từ \"economic\" nghĩa là thuộc về nền kinh tế/thương mại; trong ngữ cảnh tiết kiệm nhiên liệu phải sửa thành \"economical\" (tiết kiệm, hiệu quả kinh tế).",
+            "D": "Sai (phần này đúng ngữ pháp) vì danh từ \"fuel\" (nhiên liệu) dùng chính xác sau \"consumption of\"."
+          },
+          "evidence": "Phân biệt cặp tính từ dễ nhầm lẫn: \"economic\" (liên quan đến kinh tế) ≠ \"economical\" (tiết kiệm tiền/nhiên liệu)."
+        }
+      ]
+    },
+    {
+      "section_id": 12,
+      "instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+      "passage": null,
+      "questions": [
+        {
+          "id": 48,
+          "stem": "David last played badminton five months ago.",
+          "options": {
+            "A": "David has played badminton for five months.",
+            "B": "David didn't play badminton five months ago.",
+            "C": "David started playing badminton five months ago.",
+            "D": "David hasn't played badminton for five months."
+          },
+          "answer": "D",
+          "why": {
+            "A": "Sai nghĩa vì câu gốc nói lần cuối cùng David chơi là 5 tháng trước, không phải anh ấy đã chơi liên tục suốt 5 tháng.",
+            "B": "Sai nghĩa vì câu gốc khẳng định anh ấy có chơi 5 tháng trước (và đó là lần cuối).",
+            "C": "Sai nghĩa vì \"started playing\" (bắt đầu chơi) khác hoàn toàn với \"last played\" (lần cuối chơi).",
+            "D": "Đúng vì cấu trúc \"S + last + V2/ed + khoảng thời gian + ago\" đồng nghĩa với \"S + hasn't/haven't + V3/ed + for + khoảng thời gian\"."
+          },
+          "evidence": "Chuyển đổi tương đương giữa quá khứ đơn (last V2 ... ago) và hiện tại hoàn thành phủ định (hasn't V3 ... for)."
+        },
+        {
+          "id": 49,
+          "stem": "\"I have finished the essay,\" Nam said.",
+          "options": {
+            "A": "Nam said that I had finished the essay.",
+            "B": "Nam said that he finished the essay.",
+            "C": "Nam said that he had finished the essay.",
+            "D": "Nam said that he has finished the essay."
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai đại từ nhân xưng vì khi tường thuật lại lời của Nam phải đổi \"I\" thành \"he\".",
+            "B": "Sai quy tắc lùi thì vì thì hiện tại hoàn thành \"have finished\" khi chuyển sang gián tiếp phải lùi về quá khứ hoàn thành \"had finished\".",
+            "C": "Đúng vì đã đổi đúng đại từ \"I\" thành \"he\" và lùi thì từ hiện tại hoàn thành \"have finished\" sang quá khứ hoàn thành \"had finished\".",
+            "D": "Sai quy tắc lùi thì vì chưa lùi \"has finished\" về thì quá khứ hoàn thành."
+          },
+          "evidence": "Câu tường thuật có động từ giới thiệu \"said\" ở quá khứ: đổi \"I\" -> \"he\" và lùi \"have finished\" -> \"had finished\"."
+        },
+        {
+          "id": 50,
+          "stem": "Visitors are not allowed to take photographs inside the art gallery.",
+          "options": {
+            "A": "Visitors needn't take photographs inside the art gallery.",
+            "B": "Visitors might take photographs inside the art gallery.",
+            "C": "Visitors mustn't take photographs inside the art gallery.",
+            "D": "Visitors shouldn't take photographs inside the art gallery."
+          },
+          "answer": "C",
+          "why": {
+            "A": "Sai nghĩa vì \"needn't\" diễn tả sự không cần thiết, không phải sự cấm đoán.",
+            "B": "Sai nghĩa vì \"might\" diễn tả khả năng có thể xảy ra.",
+            "C": "Đúng vì \"are not allowed to\" (không được phép) diễn tả sự cấm đoán nghiêm ngặt, đồng nghĩa với động từ khuyết thiếu \"mustn't\".",
+            "D": "Sai sắc thái nghĩa vì \"shouldn't\" chỉ mang tính khuyên nhủ (không nên), yếu hơn mệnh lệnh cấm \"are not allowed to\"."
+          },
+          "evidence": "Động từ khuyết thiếu tương đương: be not allowed to V = mustn't + V."
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}
