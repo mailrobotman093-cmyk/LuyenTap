@@ -154,6 +154,41 @@
   margin-top: 1.25rem;
 }
 
+/* [FIX 1] Đồng bộ kích thước nút Luyện từ vựng tiếng Trung với grid 2 cột */
+.mode-buttons-grid .big-mode-btn.chinese-mode {
+  grid-column: auto !important;
+  width: 100%;
+  min-height: unset;
+}
+
+/* [FIX 2] Tránh đề thi bị đè lên sticky header & xóa nền thừa phía trên */
+.exam-top-bar {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  margin-top: 1rem;
+}
+.exam-paper-wrapper {
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: 120px;
+}
+.exam-paper {
+  background: #ffffff;
+  scroll-margin-top: 120px;
+}
+
+/* [FIX 3] Ẩn/khóa nút đổi chủ đề khi đang làm đề thi */
+body.exam-in-progress #btnBackMode {
+  display: none !important;
+}
+
+/* [FIX 4] Đảm bảo đồng hồ cát luôn ẩn sạch khi thoát chế độ thi */
+body:not(.exam-active) .exam-hourglass-left,
+.exam-hourglass-left.is-hidden {
+  display: none !important;
+}
+
 /* Ẩn đáp án text thuần khi xem trên web, chỉ hiện khi in/xuất PDF */
 .pdf-only-options { display: none; }
 
