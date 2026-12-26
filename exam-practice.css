@@ -115,7 +115,6 @@
 .exam-question {
   margin-bottom: 0.95rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px dashed #e2e8f0;
 }
 .exam-q-stem { margin-bottom: 0.35rem; white-space: pre-line; }
 .exam-options-grid {
