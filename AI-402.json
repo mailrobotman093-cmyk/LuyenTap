@@ -1,10 +1,9 @@
 {
   "meta": {
-    "bo_giao_duc": "BỘ GIÁO DỤC VÀ ĐÀO TẠO",
     "ten_ky_thi": "ĐỀ THI THỬ TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG",
     "mon_thi": "Môn thi: TIẾNG ANH",
     "thoi_gian": "60 phút, không kể thời gian phát đề",
-    "ma_de": "402",
+    "ma_de": "AI-402",
     "so_cau": 50
   },
   "sections": [
