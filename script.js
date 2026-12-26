@@ -1,5 +1,3 @@
-//https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@
-
 (() => {
   const TENSE_DATA_URL = "https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/TA@b7fde26e54d7b6993dd95c0bdccf290737d4ff59/questions_data.json";
   const PREP_DATA_URL = "https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/TA@352ff0b6371f50c5aca274882e48d160fd869f9c/prepositions_50.json";
@@ -40,9 +38,181 @@
     }
   };
 
+  /* === [MODULE: THPT_EXAM_402] Dữ liệu đề thi Mã 402 (từ de-thi-402.json) === */
+  const THPT_EXAM_402_DATA = {
+    meta: {
+      bo_giao_duc: "BỘ GIÁO DỤC VÀ ĐÀO TẠO",
+      ten_ky_thi: "ĐỀ THI THỬ TỐT NGHIỆP TRUNG HỌC PHỔ THÔNG",
+      mon_thi: "Môn thi: TIẾNG ANH",
+      thoi_gian: "60 phút, không kể thời gian phát đề",
+      ma_de: "402",
+      so_cau: 50
+    },
+    sections: [
+      {
+        section_id: 1,
+        instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best completes each of the following exchanges.",
+        passage: null,
+        questions: [
+          { id: 1, stem: "Minh and Lan are discussing ways to save electricity.\n- Minh: \"I believe we should turn off electrical appliances when not in use.\"\n- Lan: \"__________. It helps reduce monthly bills and protect the environment.\"", options: { A: "I completely agree with you", B: "I don't think that's necessary", C: "No, thank you very much", D: "You're welcome" }, answer: "A", why: { A: "Đúng vì câu sau của Lan bổ sung lợi ích để ủng hộ ý kiến của Minh.", B: "Sai vì thể hiện sự không đồng ý, mâu thuẫn với vế sau.", C: "Sai vì dùng để từ chối lời mời/đề nghị.", D: "Sai vì dùng để đáp lại lời cảm ơn." }, evidence: "I completely agree with you." },
+          { id: 2, stem: "David is talking to Sarah after class.\n- David: \"Would you like to join our study group this Saturday?\"\n- Sarah: \"__________.\"", options: { A: "Never mind", B: "Yes, I do", C: "Congratulations!", D: "Yes, I'd love to" }, answer: "D", why: { A: "Sai vì đáp lại lời xin lỗi/không hài lòng nhẹ.", B: "Sai vì không dùng cho lời mời Would you like to.", C: "Sai vì dùng chúc mừng.", D: "Đúng vì nhận lời mời lịch sự." }, evidence: "Would you like to + V? -> Yes, I'd love to." }
+        ]
+      },
+      {
+        section_id: 2,
+        instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the word that differs from the other three in the position of stress in each of the following questions.",
+        passage: null,
+        questions: [
+          { id: 3, stem: "Choose the word that differs from the other three in the position of primary stress.", options: { A: "dangerous", B: "popular", C: "expensive", D: "chemical" }, answer: "C", why: { A: "Sai: /ˈdeɪndʒərəs/ (âm 1).", B: "Sai: /ˈpɒpjələ(r)/ (âm 1).", C: "Đúng: /ɪkˈspensɪv/ (âm 2).", D: "Sai: /ˈkemɪkl/ (âm 1)." }, evidence: "C khác trọng âm." },
+          { id: 4, stem: "Choose the word that differs from the other three in the position of primary stress.", options: { A: "decide", B: "listen", C: "arrive", D: "enjoy" }, answer: "B", why: { A: "Sai: /dɪˈsaɪd/ (âm 2).", B: "Đúng: /ˈlɪsn/ (âm 1).", C: "Sai: /əˈraɪv/ (âm 2).", D: "Sai: /ɪnˈdʒɔɪ/ (âm 2)." }, evidence: "B khác trọng âm." }
+        ]
+      },
+      {
+        section_id: 3,
+        instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the word whose underlined part differs from the other three in pronunciation in each of the following questions.",
+        passage: null,
+        questions: [
+          { id: 5, stem: "Choose the word whose underlined part differs from the other three in pronunciation.", options: { A: "t<u>ea</u>m", B: "br<u>ea</u>d", C: "h<u>ea</u>d", D: "d<u>ea</u>d" }, answer: "A", why: { A: "Đúng: /iː/.", B: "Sai: /e/.", C: "Sai: /e/.", D: "Sai: /e/." }, evidence: "ea: /iː/ vs /e/." },
+          { id: 6, stem: "Choose the word whose underlined part differs from the other three in pronunciation.", options: { A: "<u>c</u>ook", B: "<u>c</u>ake", C: "<u>c</u>old", D: "<u>c</u>ity" }, answer: "D", why: { A: "Sai: /k/.", B: "Sai: /k/.", C: "Sai: /k/.", D: "Đúng: /s/." }, evidence: "c trước i đọc /s/." }
+        ]
+      },
+      {
+        section_id: 4,
+        instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the word CLOSEST in meaning to the underlined word in each of the following questions.",
+        passage: null,
+        questions: [
+          { id: 7, stem: "Regular exercise is <u>essential</u> for maintaining both physical and mental health.", options: { A: "harmful", B: "necessary", C: "optional", D: "boring" }, answer: "B", why: { A: "Sai: có hại.", B: "Đúng: essential = necessary.", C: "Sai: tùy chọn.", D: "Sai: nhàm chán." }, evidence: "essential = necessary." },
+          { id: 8, stem: "More households now prefer to <u>purchase</u> fresh vegetables directly from local farmers.", options: { A: "buy", B: "borrow", C: "cook", D: "waste" }, answer: "A", why: { A: "Đúng: purchase = buy.", B: "Sai: mượn.", C: "Sai: nấu.", D: "Sai: lãng phí." }, evidence: "purchase = buy." }
+        ]
+      },
+      {
+        section_id: 5,
+        instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the word(s) OPPOSITE in meaning to the underlined word(s) in each of the following questions.",
+        passage: null,
+        questions: [
+          { id: 9, stem: "Instead of answering directly, the manager <u>beat around the bush</u> when asked about the upcoming layoffs.", options: { A: "delayed his reply", B: "avoided the topic", C: "changed the subject", D: "got straight to the point" }, answer: "D", why: { A: "Sai: trì hoãn.", B: "Sai: né tránh.", C: "Sai: đổi chủ đề.", D: "Đúng: trái nghĩa với nói vòng vo." }, evidence: "beat around the bush <-> get straight to the point." },
+          { id: 10, stem: "During the long summer drought, clean drinking water became <u>scarce</u> in several rural communities.", options: { A: "rare", B: "plentiful", C: "dirty", D: "costly" }, answer: "B", why: { A: "Sai: đồng nghĩa scarce.", B: "Đúng: plentiful trái nghĩa scarce.", C: "Sai: bẩn.", D: "Sai: đắt." }, evidence: "scarce <-> plentiful." }
+        ]
+      },
+      {
+        section_id: 6,
+        instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions.",
+        passage: null,
+        questions: [
+          { id: 11, stem: "Mount Fansipan is __________ mountain in Vietnam.", options: { A: "higher than", B: "highest", C: "the highest", D: "higher" }, answer: "C", why: { A: "Sai: so sánh hơn.", B: "Sai: thiếu mạo từ the.", C: "Đúng: so sánh nhất.", D: "Sai: so sánh hơn." }, evidence: "the + adj-est + N + in..." },
+          { id: 12, stem: "We will start the meeting __________.", options: { A: "as soon as the director arrives", B: "until the director will arrive", C: "as soon as the director arrived", D: "after the director had arrived" }, answer: "A", why: { A: "Đúng: phối hợp thì tương lai - hiện tại đơn.", B: "Sai: không dùng will sau until.", C: "Sai: quá khứ đơn.", D: "Sai: quá khứ hoàn thành." }, evidence: "as soon as + S + V(HTĐ)." },
+          { id: 13, stem: "A free workshop was organised at the community centre, __________ teenagers useful digital skills.", options: { A: "teach", B: "taught", C: "to teaching", D: "teaching" }, answer: "D", why: { A: "Sai: thiếu liên từ.", B: "Sai: bị động.", C: "Sai: ngữ pháp.", D: "Đúng: rút gọn mệnh đề chủ động V-ing." }, evidence: "..., teaching teenagers..." },
+          { id: 14, stem: "The stadium was packed with thousands of excited __________ cheering for the national football team.", options: { A: "viewers", B: "spectators", C: "passengers", D: "customers" }, answer: "B", why: { A: "Sai: khán giả truyền hình.", B: "Đúng: khán giả sân vận động.", C: "Sai: hành khách.", D: "Sai: khách hàng." }, evidence: "spectators = khán giả trực tiếp." },
+          { id: 15, stem: "Although she had never competed internationally before, Mai turned out to be a real __________ and won the gold medal.", options: { A: "cold fish", B: "wet blanket", C: "dark horse", D: "black sheep" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: nhân tố bí ẩn bứt phá.", D: "Sai." }, evidence: "dark horse." },
+          { id: 16, stem: "After finishing her homework, Hoa usually has __________ dinner with her family at 7 p.m.", options: { A: "a", B: "an", C: "the", D: "Ø (no article)" }, answer: "D", why: { A: "Sai.", B: "Sai.", C: "Sai.", D: "Đúng: tên bữa ăn không dùng mạo từ." }, evidence: "have dinner." },
+          { id: 17, stem: "My sister is very proud __________ her daughter for winning the regional science prize.", options: { A: "in", B: "at", C: "of", D: "for" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: be proud of.", D: "Sai." }, evidence: "be proud of sb." },
+          { id: 18, stem: "I clearly remember __________ the front door before leaving for the airport this morning.", options: { A: "locking", B: "to lock", C: "lock", D: "locked" }, answer: "A", why: { A: "Đúng: nhớ đã làm gì.", B: "Sai: nhớ phải làm gì.", C: "Sai.", D: "Sai." }, evidence: "remember + V-ing." },
+          { id: 19, stem: "Your parents are planning a trip to Da Nang, __________?", options: { A: "are they", B: "don't they", C: "aren't they", D: "didn't they" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: câu hỏi đuôi phủ định.", D: "Sai." }, evidence: "are planning -> aren't they?" },
+          { id: 20, stem: "When the young violinist finished her solo performance, the entire audience __________ into thunderous applause.", options: { A: "escaped", B: "erupted", C: "expanded", D: "emerged" }, answer: "B", why: { A: "Sai.", B: "Đúng: erupt into applause.", C: "Sai.", D: "Sai." }, evidence: "erupt into applause." },
+          { id: 21, stem: "She checked her essay carefully so that she wouldn't __________ any spelling mistakes.", options: { A: "do", B: "take", C: "make", D: "put" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: make mistakes.", D: "Sai." }, evidence: "make a mistake." },
+          { id: 22, stem: "Phong __________ dinner when the lights suddenly went out.", options: { A: "cooks", B: "is cooking", C: "has cooked", D: "was cooking" }, answer: "D", why: { A: "Sai.", B: "Sai.", C: "Sai.", D: "Đúng: quá khứ tiếp diễn bị cắt ngang." }, evidence: "was cooking when..." },
+          { id: 23, stem: "The classroom windows __________ by the students every Friday afternoon.", options: { A: "clean", B: "cleaned", C: "are cleaned", D: "are cleaning" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: bị động hiện tại đơn.", D: "Sai." }, evidence: "are cleaned by..." },
+          { id: 24, stem: "Because it was raining heavily outside, the school had to __________ the outdoor sports festival until next week.", options: { A: "put off", B: "take off", C: "get over", D: "turn down" }, answer: "A", why: { A: "Đúng: hoãn lại.", B: "Sai.", C: "Sai.", D: "Sai." }, evidence: "put off = postpone." },
+          { id: 25, stem: "Scientists are working hard to find a __________ solution to plastic waste in the ocean.", options: { A: "sustain", B: "sustainable", C: "sustainability", D: "sustainably" }, answer: "B", why: { A: "Sai.", B: "Đúng: tính từ bổ nghĩa solution.", C: "Sai.", D: "Sai." }, evidence: "sustainable solution." }
+        ]
+      },
+      {
+        section_id: 7,
+        instruction: "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct word or phrase that best fits each of the numbered blanks from 26 to 30.",
+        passage: {
+          paragraphs: [
+            "As cities grow taller and more crowded, green spaces are becoming increasingly valuable. Many city planners now recognize that parks offer far more than just a pretty view. (26) ________, a small neighbourhood park can act as a social hub where residents of different ages meet, exercise, and relax. During busy weekdays, office workers often spend their lunch breaks under shady trees to escape the noise of traffic. At weekends, families gather on open lawns for picnics, children's games, and community festivals. Some developers view small parks as a waste of land. In (27) ________, a well-designed park can transform the atmosphere of an entire neighbourhood and raise nearby property values.",
+            "Beyond their social appeal, urban parks also bring environmental benefits (28) ________ directly improve public health. Trees and plants absorb harmful gases, produce fresh oxygen, and help lower street temperatures during scorching summer months. Furthermore, studies show that spending time in nature reduces stress levels and boosts concentration. Even a brief walk around a local pond can lift a person's mood after a tiring day. However, creating (29) ________ green area inside a dense city requires careful planning and strong funding. Governments must balance the demand for new housing against the need to (30) ________ natural spaces for future generations."
+          ],
+          source: "Original passage drafted for practice"
+        },
+        questions: [
+          { id: 26, stem: "Choose the correct word or phrase for blank (26).", options: { A: "Because", B: "In contrast", C: "For example", D: "However" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: nêu ví dụ minh họa.", D: "Sai." }, evidence: "For example, a small neighbourhood park..." },
+          { id: 27, stem: "Choose the correct word for blank (27).", options: { A: "return", B: "common", C: "practice", D: "order" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: in practice (trên thực tế).", D: "Sai." }, evidence: "In practice..." },
+          { id: 28, stem: "Choose the correct relative pronoun for blank (28).", options: { A: "who", B: "whom", C: "whose", D: "which" }, answer: "D", why: { A: "Sai.", B: "Sai.", C: "Sai.", D: "Đúng: thay thế danh từ chỉ vật." }, evidence: "benefits which directly improve..." },
+          { id: 29, stem: "Choose the correct word for blank (29).", options: { A: "another", B: "many", C: "several", D: "few" }, answer: "A", why: { A: "Đúng: another + N đếm được số ít.", B: "Sai.", C: "Sai.", D: "Sai." }, evidence: "another green area." },
+          { id: 30, stem: "Choose the correct word for blank (30).", options: { A: "interrupt", B: "preserve", C: "abandon", D: "consume" }, answer: "B", why: { A: "Sai.", B: "Đúng: bảo tồn không gian tự nhiên.", C: "Sai.", D: "Sai." }, evidence: "preserve natural spaces." }
+        ]
+      },
+      {
+        section_id: 8,
+        instruction: "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 31 to 35.",
+        passage: {
+          paragraphs: [
+            "Every year, households around the world throw away huge amounts of food that is still perfectly safe to eat. While many people focus on turning off lights or driving less to protect the planet, they often overlook how seriously wasted food harms the environment. Producing food takes vast quantities of water, land, and energy, so throwing it in the bin means all those resources are wasted too.",
+            "When leftovers are dumped in landfills, they break down without oxygen and release methane, a powerful gas that speeds up climate change. Even a single bag of forgotten vegetables contributes to this growing problem. Once food reaches the rubbish dump, it loses its chance to feed people and instead <b>accelerates</b> global warming.",
+            "Fortunately, most household waste comes from simple everyday habits rather than big mistakes. Many shoppers buy too much fresh produce during weekly sales because the prices look attractive. Others put extra groceries at the back of the fridge and forget about <b>them</b> until they go bad. Confusion over date labels also causes trouble, since many buyers throw away items immediately after a \"best before\" date, even though they remain safe to eat for days.",
+            "Making a few small changes can cut household waste dramatically. Planning meals before going to the supermarket helps people buy only what they actually need. Storing fruits and vegetables properly keeps them fresh for much longer, and freezing extra portions allows busy families to enjoy quick homemade meals later in the week.",
+            "In short, fighting food waste does not require expensive equipment or complicated rules. By paying closer attention to what we buy, store, and cook, every household can save money and take meaningful action to care for the Earth."
+          ],
+          source: "Original passage drafted for practice"
+        },
+        questions: [
+          { id: 31, stem: "What is the passage mainly about?", options: { A: "Practical ways to grow organic vegetables at home", B: "The causes, environmental impact, and prevention of food waste", C: "How supermarkets set prices for fresh produce", D: "Why landfills should be replaced by recycling centres" }, answer: "B", why: { A: "Sai.", B: "Đúng: bao quát nguyên nhân, tác hại và giải pháp.", C: "Sai.", D: "Sai." }, evidence: "Toàn bài 1–5." },
+          { id: 32, stem: "The word <b>accelerates</b> in paragraph 2 is closest in meaning to __________.", options: { A: "speeds up", B: "slows down", C: "measures", D: "prevents" }, answer: "A", why: { A: "Đúng: speeds up.", B: "Sai.", C: "Sai.", D: "Sai." }, evidence: "speeds up climate change." },
+          { id: 33, stem: "The word <b>them</b> in paragraph 3 refers to __________.", options: { A: "big mistakes", B: "weekly sales", C: "date labels", D: "extra groceries" }, answer: "D", why: { A: "Sai.", B: "Sai.", C: "Sai.", D: "Đúng: extra groceries." }, evidence: "put extra groceries... forget about them." },
+          { id: 34, stem: "According to paragraph 4, what helps shoppers buy only what they really need?", options: { A: "Freezing extra portions of cooked food", B: "Checking the back of the fridge twice a day", C: "Planning meals before going to the supermarket", D: "Shopping exclusively during weekly sales" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: lên kế hoạch bữa ăn.", D: "Sai." }, evidence: "Planning meals before going to the supermarket..." },
+          { id: 35, stem: "Which of the following is NOT true, according to the passage?", options: { A: "Producing food requires significant amounts of water, land, and energy.", B: "Items past their \"best before\" date always become unsafe to eat immediately.", C: "Food left in landfills releases methane as it breaks down without oxygen.", D: "Freezing leftover portions helps busy families save time on meals later." }, answer: "B", why: { A: "Sai (đúng bài).", B: "Đúng (sai với bài: vẫn ăn được nhiều ngày).", C: "Sai (đúng bài).", D: "Sai (đúng bài)." }, evidence: "remain safe to eat for days." }
+        ]
+      },
+      {
+        section_id: 9,
+        instruction: "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the best answer to each of the following questions from 36 to 42.",
+        passage: {
+          paragraphs: [
+            "In recent years, the traditional five-day workweek has come under close examination. Across several industries, employers have begun testing a four-day schedule in which employees keep their usual salaries. Supporters say <b>it</b> boosts worker satisfaction and reduces stress, pointing to trial periods when staff took fewer sick days. Beyond improving well-being, advocates claim this shorter week encourages experienced employees to stay longer with their companies.",
+            "However, critics warn that reducing working days may not suit every sector. In fields such as healthcare, retail, and manufacturing, businesses rely on constant physical presence to serve customers or keep production lines running. Employers in these industries fear that compressing five days of duties into four could lower service quality or force companies to hire extra staff, raising operating costs. Even in office settings, some researchers admit that the early improvements seen in short trials might fade over time once employees become accustomed to the new routine. A <b>notable</b> concern is that longer daily hours—such as ten-hour shifts—could actually leave working parents more exhausted when picking up children from school.",
+            "From a psychological perspective, the impact of a shorter workweek depends heavily on how workers use their extra day off. Several psychologists suggest that an additional rest day allows adults to catch up on sleep, exercise regularly, and spend quality time with family. On the other hand, if managers fail to cut unnecessary meetings and outdated tasks, simply shortening the week can <b>intensify</b> workplace pressure rather than relieve it. Employees may feel forced to rush through deadlines, sacrificing accuracy and creativity in order to finish everything by Thursday evening.",
+            "Ultimately, whether a four-day schedule succeeds is unlikely to have a single answer. While knowledge-based firms with flexible deadlines often report smooth transitions, labour-intensive businesses face far steeper obstacles. As economists note, the real goal may not be cutting hours everywhere at once, but redesigning work itself so that productivity is measured by results rather than time spent at a desk."
+          ],
+          source: "Original passage drafted for practice"
+        },
+        questions: [
+          { id: 36, stem: "What is the passage mainly about?", options: { A: "Practical tips for working parents who have ten-hour shifts", B: "The historical reasons why businesses created the five-day workweek", C: "Proof that every industry should immediately cut working hours", D: "Different perspectives on the benefits and challenges of a four-day workweek" }, answer: "D", why: { A: "Sai.", B: "Sai.", C: "Sai.", D: "Đúng." }, evidence: "Đoạn 1–4." },
+          { id: 37, stem: "The word <b>it</b> in paragraph 1 refers to __________.", options: { A: "the traditional five-day workweek", B: "a four-day schedule", C: "worker satisfaction", D: "a trial period" }, answer: "B", why: { A: "Sai.", B: "Đúng: a four-day schedule.", C: "Sai.", D: "Sai." }, evidence: "testing a four-day schedule... Supporters say it..." },
+          { id: 38, stem: "The word <b>notable</b> in paragraph 2 is closest in meaning to __________.", options: { A: "minor", B: "secret", C: "significant", D: "sudden" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: significant.", D: "Sai." }, evidence: "A notable concern." },
+          { id: 39, stem: "According to paragraph 2, why might a four-day workweek raise operating costs in certain industries?", options: { A: "Businesses may need to employ additional workers to maintain service.", B: "Employees often refuse to work during ten-hour daily shifts.", C: "Companies may have to offer higher salaries to office managers.", D: "Pilot programmes usually require expensive new technology." }, answer: "A", why: { A: "Đúng: hire extra staff.", B: "Sai.", C: "Sai.", D: "Sai." }, evidence: "force companies to hire extra staff." },
+          { id: 40, stem: "Which of the following is NOT true, according to the passage?", options: { A: "Trial periods of a four-day schedule saw employees take fewer sick days.", B: "Healthcare and retail depend heavily on staff being physically present.", C: "Rushing to meet deadlines can harm both accuracy and creativity at work.", D: "Early positive results from short trials are guaranteed to last permanently." }, answer: "D", why: { A: "Sai (đúng bài).", B: "Sai (đúng bài).", C: "Sai (đúng bài).", D: "Đúng (sai với bài: might fade over time)." }, evidence: "might fade over time." },
+          { id: 41, stem: "The word <b>intensify</b> in paragraph 3 is closest in meaning to __________.", options: { A: "explain", B: "avoid", C: "increase", D: "share" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng: increase.", D: "Sai." }, evidence: "intensify workplace pressure." },
+          { id: 42, stem: "Which of the following can be inferred from the passage?", options: { A: "A single universal work schedule is unlikely to work equally well for every type of business.", B: "Working parents always perform better on ten-hour shifts than on eight-hour shifts.", C: "Removing all meetings will automatically double productivity in manufacturing plants.", D: "Employees who work four days a week never experience stress or burnout." }, answer: "A", why: { A: "Đúng: suy ra từ đoạn 2 và 4.", B: "Sai.", C: "Sai.", D: "Sai." }, evidence: "unlikely to have a single answer." }
+        ]
+      },
+      {
+        section_id: 10,
+        instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that best combines each pair of sentences in the following questions.",
+        passage: null,
+        questions: [
+          { id: 43, stem: "You should read the instructions carefully. You mustn't assemble the machine before then.", options: { A: "Hardly had you assembled the machine when you read the instructions carefully.", B: "Were you to read the instructions carefully, you would assemble the machine.", C: "Only after you have assembled the machine should you read the instructions carefully.", D: "Not until you have read the instructions carefully should you assemble the machine." }, answer: "D", why: { A: "Sai.", B: "Sai.", C: "Sai.", D: "Đúng: đảo ngữ Not until." }, evidence: "Not until... should you..." },
+          { id: 44, stem: "Huy doesn't have enough savings. He can't afford a new laptop.", options: { A: "If Huy had enough savings, he will afford a new laptop.", B: "If Huy had enough savings, he could afford a new laptop.", C: "If Huy has enough savings, he can afford a new laptop.", D: "If Huy had enough savings, he couldn't afford a new laptop." }, answer: "B", why: { A: "Sai.", B: "Đúng: câu điều kiện loại 2.", C: "Sai.", D: "Sai." }, evidence: "If Huy had enough savings, he could..." }
+        ]
+      },
+      {
+        section_id: 11,
+        instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction in each of the following questions.",
+        passage: null,
+        questions: [
+          { id: 45, stem: "Many of <u>the athletes</u> forgot to bring <u>his</u> water bottles to the morning <u>training session</u> <u>yesterday</u>.", options: { A: "the athletes", B: "his", C: "training session", D: "yesterday" }, answer: "B", why: { A: "Sai.", B: "Đúng (lỗi): sửa his -> their.", C: "Sai.", D: "Sai." }, evidence: "his -> their." },
+          { id: 46, stem: "Our club <u>visits</u> the local history museum and <u>took</u> lots of photos <u>there</u> <u>last month</u>.", options: { A: "visits", B: "took", C: "there", D: "last month" }, answer: "A", why: { A: "Đúng (lỗi): sửa visits -> visited.", B: "Sai.", C: "Sai.", D: "Sai." }, evidence: "visits -> visited." },
+          { id: 47, stem: "The <u>newly</u> appointed director earned deep <u>respect</u> by maintaining a <u>considerable</u> attitude towards every <u>junior</u> staff member.", options: { A: "newly", B: "respect", C: "considerable", D: "junior" }, answer: "C", why: { A: "Sai.", B: "Sai.", C: "Đúng (lỗi): sửa considerable -> considerate.", D: "Sai." }, evidence: "considerable -> considerate." }
+        ]
+      },
+      {
+        section_id: 12,
+        instruction: "Mark the letter A, B, C, or D on your answer sheet to indicate the sentence that is closest in meaning to each of the following questions.",
+        passage: null,
+        questions: [
+          { id: 48, stem: "Tuan last visited his hometown three years ago.", options: { A: "Tuan has visited his hometown for three years.", B: "Tuan started visiting his hometown three years ago.", C: "Tuan didn't visit his hometown three years ago.", D: "Tuan hasn't visited his hometown for three years." }, answer: "D", why: { A: "Sai.", B: "Sai.", C: "Sai.", D: "Đúng: hasn't visited for three years." }, evidence: "last visited... ago <-> hasn't V3 for..." },
+          { id: 49, stem: "\"I have completed the project,\" Anna said.", options: { A: "Anna said that she had completed the project.", B: "Anna said that I had completed the project.", C: "Anna said that she completed the project.", D: "Anna said that I have completed the project." }, answer: "A", why: { A: "Đúng: lùi thì + đổi đại từ.", B: "Sai.", C: "Sai.", D: "Sai." }, evidence: "she had completed." },
+          { id: 50, stem: "It is possible that she will arrive late for the concert.", options: { A: "She must arrive late for the concert.", B: "She might arrive late for the concert.", C: "She can't arrive late for the concert.", D: "She shouldn't arrive late for the concert." }, answer: "B", why: { A: "Sai.", B: "Đúng: might diễn tả khả năng.", C: "Sai.", D: "Sai." }, evidence: "It is possible that -> might." }
+        ]
+      }
+    ]
+  };
+
   let currentMode = null;
   let isMcqMode = false;
-  let isChineseMode = false;
+  let isExamMode = false; // [MODULE: THPT_EXAM_402]
+  let helpUsageCount = 0; // Tổng số lần sử dụng trợ giúp (dịch)
   let QUESTIONS = [];
   let SESSION_SIZE = 50;
   let ACTIVE_QUESTIONS = [];
@@ -67,6 +237,9 @@
   const btnChoosePrep = document.getElementById('btnChoosePrep');
   const btnChooseDigital = document.getElementById('btnChooseDigital');
   const btnChooseElearning = document.getElementById('btnChooseElearning');
+  const btnChooseThptExam = document.getElementById('btnChooseThptExam'); // [MODULE: THPT_EXAM_402]
+  const btnExportPdf = document.getElementById('btnExportPdf'); // [MODULE: THPT_EXAM_402]
+  const helpUsageCountEl = document.getElementById('helpUsageCount');
 
   const mcqUploadScreen = document.getElementById('mcqUploadScreen');
   const mcqUploadTitle = document.getElementById('mcqUploadTitle');
@@ -98,6 +271,189 @@
   const calendarPopup = document.getElementById('calendarPopup');
   const calendarGrid = document.getElementById('calendarGrid');
   const calSummaryText = document.getElementById('calSummaryText');
+
+  function updateHelpCounterDisplay() {
+    if (helpUsageCountEl) helpUsageCountEl.textContent = String(helpUsageCount);
+  }
+
+  /* === [MODULE: THPT_EXAM_402] Khởi tạo & render đề thi chuẩn Bộ GD&ĐT === */
+  function selectThptExamMode() {
+    currentMode = 'thpt_402';
+    isMcqMode = false;
+    isExamMode = true;
+    helpUsageCount = 0;
+    updateHelpCounterDisplay();
+
+    started = false;
+    submitted = false;
+    isPaused = false;
+    clearInterval(timerInterval);
+
+    const meta = THPT_EXAM_402_DATA.meta;
+    ACTIVE_QUESTIONS = THPT_EXAM_402_DATA.sections.flatMap((sec, sIdx) =>
+      sec.questions.map((q, qIdx) => ({
+        ...q,
+        displayNum: q.id,
+        sectionId: sec.section_id || sIdx + 1,
+        sectionInstruction: sec.instruction,
+        sectionPassage: qIdx === 0 ? sec.passage : null
+      }))
+    );
+    SESSION_SIZE = ACTIVE_QUESTIONS.length;
+
+    useCountdown = true;
+    countdownTotalSec = 60 * 60; // Đếm ngược 60 phút
+    remainingSec = countdownTotalSec;
+
+    headerTitle.textContent = `📝 ${meta.ten_ky_thi}`;
+    headerSubtitle.textContent = `${meta.mon_thi} • Mã đề ${meta.ma_de} • ${meta.thoi_gian}`;
+    btnBackMode.style.display = 'inline-flex';
+    modeSelectorScreen.style.display = 'none';
+    setupPanel.style.display = 'none';
+    mcqUploadScreen.style.display = 'none';
+    sessionInfo.style.display = 'none';
+    summarySection.classList.remove('show');
+    englishOnlyStats.style.display = 'none';
+    hourglassBubble.classList.remove('show', 'paused', 'warning');
+    progressBubble.classList.remove('show');
+    calendarPopup.classList.remove('show');
+
+    renderThptExamSheet();
+    buildCalendarGrid();
+    updateProgress();
+
+    container.style.display = 'block';
+    controlsBar.style.display = 'flex';
+    btnStart.disabled = false;
+    btnStart.style.display = 'inline-flex';
+    footer.style.display = 'flex';
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = 'Nộp bài';
+    if (btnExportPdf) btnExportPdf.style.display = 'inline-flex';
+    updateScrollButtons();
+  }
+
+  function wrapExamWordsForTranslate(htmlText) {
+    const holder = document.createElement('div');
+    holder.innerHTML = htmlText;
+    const walk = (node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const parts = node.nodeValue.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach(part => {
+          if (/^\s+$/.test(part) || !part) {
+            frag.appendChild(document.createTextNode(part));
+          } else {
+            const clean = part.replace(/[^A-Za-z'-]/g, '');
+            if (clean.length >= 2) {
+              const span = document.createElement('span');
+              span.className = 'word';
+              span.dataset.word = clean;
+              span.textContent = part;
+              frag.appendChild(span);
+            } else {
+              frag.appendChild(document.createTextNode(part));
+            }
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      } else if (node.nodeType === Node.ELEMENT_NODE && !node.closest('input, label')) {
+        Array.from(node.childNodes).forEach(walk);
+      }
+    };
+    walk(holder);
+    return holder.innerHTML;
+  }
+
+  function renderThptExamSheet() {
+    const meta = THPT_EXAM_402_DATA.meta;
+    const sectionsHtml = THPT_EXAM_402_DATA.sections.map(sec => {
+      let passageHtml = '';
+      if (sec.passage && Array.isArray(sec.passage.paragraphs)) {
+        const paras = sec.passage.paragraphs.map(p => `<p>${wrapExamWordsForTranslate(p)}</p>`).join('');
+        passageHtml = `
+          <div class="exam-passage-box">
+            ${paras}
+            <div class="exam-passage-source">${sec.passage.source || ''}</div>
+          </div>
+        `;
+      }
+
+      const qsHtml = sec.questions.map(q => {
+        const optHtml = ['A', 'B', 'C', 'D'].map(letter => `
+          <label class="mcq-option" id="opt-lbl-${q.id}-${letter}">
+            <input type="radio" name="exam-${q.id}" value="${letter}" data-qid="${q.id}">
+            <span><strong>${letter}.</strong> ${wrapExamWordsForTranslate(q.options[letter] || '')}</span>
+          </label>
+        `).join('');
+
+        const whyItems = ['A', 'B', 'C', 'D'].map(letter =>
+          `<li><strong>${letter}:</strong> ${q.why?.[letter] || ''}</li>`
+        ).join('');
+
+        return `
+          <div class="exam-question-item" id="q-${q.id}">
+            <div class="q-num">Question ${q.id}</div>
+            <div class="exam-stem">${wrapExamWordsForTranslate(q.stem)}</div>
+            <div class="exam-options-grid">${optHtml}</div>
+            <div class="feedback" id="fb-${q.id}"></div>
+            <div class="exam-why-box" id="why-${q.id}">
+              <strong>Đáp án đúng: ${q.answer}</strong>
+              <ul>${whyItems}</ul>
+              ${q.evidence ? `<div><em>Căn cứ:</em> ${q.evidence}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="exam-section-block">
+          <div class="exam-section-instruction">${sec.instruction}</div>
+          ${passageHtml}
+          ${qsHtml}
+        </section>
+      `;
+    }).join('');
+
+    container.innerHTML = `
+      <article class="exam-paper-sheet">
+        <div class="exam-header-grid">
+          <div class="exam-header-left">
+            <div><strong>${meta.bo_giao_duc}</strong></div>
+            <div><u>ĐỀ THI CHÍNH THỨC (THAM KHẢO)</u></div>
+          </div>
+          <div class="exam-header-right">
+            <div><strong>${meta.ten_ky_thi}</strong></div>
+            <div>${meta.mon_thi}</div>
+            <div>Thời gian làm bài: ${meta.thoi_gian}</div>
+            <div class="exam-code-box">Mã đề thi ${meta.ma_de}</div>
+          </div>
+        </div>
+        ${sectionsHtml}
+      </article>
+    `;
+
+    container.querySelectorAll('input[type="radio"]').forEach(r => {
+      r.addEventListener('change', updateProgress);
+    });
+
+    // Tái sử dụng tính năng dịch double-click cho phần luyện đề thi
+    container.querySelectorAll('.word').forEach(el => {
+      el.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        helpUsageCount += 1;
+        updateHelpCounterDisplay();
+        showVocabPopup(el.dataset.word, e.pageX, e.pageY);
+      });
+    });
+  }
+
+  function exportExamPdfOnly() {
+    document.body.classList.add('printing-exam-only');
+    window.print();
+    setTimeout(() => document.body.classList.remove('printing-exam-only'), 500);
+  }
+  /* === [END MODULE: THPT_EXAM_402] === */
 
   function populateCountOptions(cfg) {
     const maxAvailable = QUESTIONS.length || cfg.defaultCount;
@@ -196,6 +552,8 @@
 
     currentMode = modeKey;
     isMcqMode = true;
+    isExamMode = false;
+    if (btnExportPdf) btnExportPdf.style.display = 'none';
     QUESTIONS = [];
     ACTIVE_QUESTIONS = [];
     started = false;
@@ -311,6 +669,8 @@
 
     currentMode = modeKey;
     isMcqMode = false;
+    isExamMode = false;
+    if (btnExportPdf) btnExportPdf.style.display = 'none';
     mcqUploadScreen.style.display = 'none';
     englishOnlyStats.style.display = 'block';
     QUESTIONS = [];
@@ -367,21 +727,23 @@
   btnChoosePrep.addEventListener('click', () => selectMode('prepositions'));
   btnChooseDigital.addEventListener('click', () => selectMcqMode('digital'));
   btnChooseElearning.addEventListener('click', () => selectMcqMode('elearning'));
+  btnChooseThptExam?.addEventListener('click', selectThptExamMode);
+  btnExportPdf?.addEventListener('click', exportExamPdfOnly);
+
   btnBackMode.addEventListener('click', () => {
     clearInterval(timerInterval);
     currentMode = null;
     isMcqMode = false;
-    isChineseMode = false;
+    isExamMode = false;
+    if (btnExportPdf) btnExportPdf.style.display = 'none';
     started = false;
     submitted = false;
     isPaused = false;
-    headerTitle.textContent = '📘 Hệ thống học tập tự rèn luyện';
-    headerSubtitle.textContent = '';
+    headerTitle.textContent = '📘 Trung tâm Luyện tập Ngữ pháp Tiếng Anh';
+    headerSubtitle.textContent = 'Chọn chế độ luyện tập: Thì (Tense) hoặc Giới từ (Prepositions)';
     btnBackMode.style.display = 'none';
     setupPanel.style.display = 'none';
     mcqUploadScreen.style.display = 'none';
-    hskLevelScreen.style.display = 'none';
-    chineseVocabScreen.style.display = 'none';
     sessionInfo.style.display = 'none';
     controlsBar.style.display = 'none';
     container.style.display = 'none';
@@ -477,14 +839,14 @@
         if (!clean) return token;
         return `<span class="word" data-word="${clean}">${token}</span>`;
       }).join('');
-      const multiHint = q.blanks > 1 
+      const multiHint = q.blanks > 1
         ? `<div class="hint">💡 Nhiều chỗ trống → nhập cách nhau bởi dấu phẩy (vd: had, finished)</div>` : '';
       card.innerHTML = `
         <div class="q-num">Câu ${q.displayNum} <span style="color:var(--muted);font-weight:400">(gốc #${q.id})</span></div>
         <div class="q-sentence">${wordsHtml}</div>
         <div class="vi-meaning" id="vi-${q.id}"></div>
         <div class="input-wrap">
-          <input type="text" class="answer-input" id="input-${q.id}" 
+          <input type="text" class="answer-input" id="input-${q.id}"
                  placeholder="${cfg.inputPlaceholder}" autocomplete="off" spellcheck="false">
           ${multiHint}
         </div>
@@ -498,6 +860,8 @@
     container.querySelectorAll('.word').forEach(el => {
       el.addEventListener('dblclick', (e) => {
         e.stopPropagation();
+        helpUsageCount += 1;
+        updateHelpCounterDisplay();
         showVocabPopup(el.dataset.word, e.pageX, e.pageY);
       });
     });
@@ -602,29 +966,6 @@
         }
       }
 
-      const specialNotes = {
-        prefer: "Thường đi với 'to' + V-inf hoặc V-ing (prefer doing / prefer to do).",
-        look: "look for = tìm kiếm; look after = chăm sóc; look forward to + V-ing.",
-        used: "be used to + N/V-ing (quen với); used to + V (đã từng).",
-        stop: "stop + V-ing (dừng việc gì); stop + to V (dừng lại để làm gì).",
-        remember: "remember + V-ing (nhớ đã làm); remember + to V (nhớ phải làm).",
-        suggest: "suggest + V-ing / that + S + V.",
-        enjoy: "enjoy + V-ing.",
-        finish: "finish + V-ing.",
-        mind: "mind + V-ing.",
-        keep: "keep + V-ing.",
-        avoid: "avoid + V-ing.",
-        decide: "decide + to V.",
-        hope: "hope + to V.",
-        plan: "plan + to V.",
-        want: "want + to V.",
-        need: "need + to V / need + V-ing."
-      };
-
-      if (specialNotes[w]) {
-        note = specialNotes[w] + (note ? ' | ' + note : '');
-      }
-
       const [viDefinition, viExample] = await Promise.all([
         definition ? translateToVi(definition) : Promise.resolve(''),
         ex ? translateToVi(ex) : Promise.resolve('')
@@ -642,14 +983,14 @@
         <div class="vp-meaning" style="color:#475569;font-size:0.84rem;">🇬🇧 ${definition || 'Không tìm thấy định nghĩa.'}</div>
         ${exampleHtml}
         ${note ? `<div class="vp-note">${note}</div>` : ''}
-        <div style="margin-top:0.4rem;font-size:0.75rem;color:#94a3b8">Dictionary API + MyMemory • Click ngoài để đóng</div>
+        <div style="margin-top:0.4rem;font-size:0.75rem;color:#94a3b8">Trợ giúp đã dùng: ${helpUsageCount} • Click ngoài để đóng</div>
       `;
     } catch (err) {
       const directVi = await translateToVi(w);
       vocabPopup.innerHTML = `
         <div class="vp-word">${w}</div>
         ${directVi ? `<div class="vp-vi">🇻🇳 ${directVi}</div>` : '<div class="vp-meaning">Không tìm thấy hoặc lỗi mạng.</div>'}
-        <div style="margin-top:0.4rem;font-size:0.75rem;color:#94a3b8">Click ngoài để đóng</div>
+        <div style="margin-top:0.4rem;font-size:0.75rem;color:#94a3b8">Trợ giúp đã dùng: ${helpUsageCount} • Click ngoài để đóng</div>
       `;
     }
   }
@@ -724,7 +1065,9 @@
     let filled = 0;
     ACTIVE_QUESTIONS.forEach(q => {
       let hasVal = false;
-      if (isMcqMode) {
+      if (isExamMode) {
+        hasVal = !!document.querySelector(`input[name="exam-${q.id}"]:checked`);
+      } else if (isMcqMode) {
         hasVal = !!document.querySelector(`input[name="mcq-${q.id}"]:checked`);
       } else {
         const inp = document.getElementById(`input-${q.id}`);
@@ -752,7 +1095,7 @@
       "couldn't":"could not","wouldn't":"would not","shouldn't":"should not"
     };
     let out = s;
-    Object.keys(map).forEach(k => { out = out.replace(new RegExp('\b'+k+'\b','gi'), map[k]); });
+    Object.keys(map).forEach(k => { out = out.replace(new RegExp('\\b'+k+'\\b','gi'), map[k]); });
     return out;
   }
   function getAcceptableAnswers(raw) {
@@ -767,18 +1110,7 @@
         }
       } else results.add(normalize(alt));
     });
-    const expanded = new Set();
-    results.forEach(r => {
-      expanded.add(r);
-      expanded.add(expandContractions(r));
-      expanded.add(r.replace(/do not/g,"don't").replace(/does not/g,"doesn't")
-        .replace(/will not/g,"won't").replace(/is not/g,"isn't")
-        .replace(/are not/g,"aren't").replace(/was not/g,"wasn't")
-        .replace(/were not/g,"weren't").replace(/has not/g,"hasn't")
-        .replace(/have not/g,"haven't").replace(/had not/g,"hadn't")
-        .replace(/did not/g,"didn't").replace(/cannot/g,"can't").replace(/can not/g,"can't"));
-    });
-    return [...expanded];
+    return [...results].flatMap(r => [r, expandContractions(r)]);
   }
   function levenshtein(a, b) {
     const m=a.length, n=b.length;
@@ -834,36 +1166,21 @@
       return {level:"very", label:"Rất nghiêm trọng", reason:"Bỏ trống đáp án."};
     if (isTypo)
       return {level:"mild", label:"Nhẹ (lỗi chính tả)", reason:`Gần đúng. Có lẽ bạn muốn viết “${correctAnswer}”.`};
-
     if (currentMode === 'prepositions') {
-      return {
-        level:"moderate",
-        label:"Trung bình",
-        reason:`Chưa đúng giới từ trong ngữ cảnh này. Nhóm: ${correctTopic} — Đáp án chuẩn: “${correctAnswer}”.`
-      };
+      return { level:"moderate", label:"Trung bình", reason:`Chưa đúng giới từ trong ngữ cảnh này.` };
     }
-
     const userTense = detectUserTense(userInput);
     if (userTense === correctTopic)
       return {level:"mild", label:"Nhẹ", reason:`Cùng thì ${correctTopic} nhưng hình thức chưa chính xác.`};
-    if ((correctTopic==="Future Continuous" && userTense==="Present Continuous") ||
-        (correctTopic==="Present Continuous" && userTense==="Future Continuous") ||
-        (correctTopic==="Future Simple" && userTense==="Present Continuous"))
-      return {level:"moderate", label:"Trung bình",
-        reason:`Present Continuous và Future Continuous/Simple đều có thể diễn đạt tương lai. Trong ngữ cảnh này đáp án chuẩn là ${correctTopic}.`};
     const ct = TENSE_TIME[correctTopic], ut = TENSE_TIME[userTense];
-    if (ct === ut)
-      return {level:"moderate", label:"Trung bình", reason:`Cùng khung thời gian (${ct}) nhưng sai loại thì: cần ${correctTopic}, bạn dùng ${userTense}.`};
-    if ((ct==="present"&&ut==="past")||(ct==="past"&&ut==="present"))
-      return {level:"serious", label:"Nghiêm trọng", reason:`Sai khung thời gian Present ↔ Past. Cần ${correctTopic}.`};
+    if (ct === ut) return {level:"moderate", label:"Trung bình", reason:`Cùng khung thời gian (${ct}) nhưng sai loại thì.`};
     return {level:"serious", label:"Nghiêm trọng", reason:`Cần ${correctTopic}, bạn dùng ${userTense}.`};
   }
 
   function getMissing() {
     return ACTIVE_QUESTIONS.filter(q => {
-      if (isMcqMode) {
-        return !document.querySelector(`input[name="mcq-${q.id}"]:checked`);
-      }
+      if (isExamMode) return !document.querySelector(`input[name="exam-${q.id}"]:checked`);
+      if (isMcqMode) return !document.querySelector(`input[name="mcq-${q.id}"]:checked`);
       const inp = document.getElementById(`input-${q.id}`);
       return !inp || !inp.value.trim();
     });
@@ -896,7 +1213,36 @@
 
     let correctCount = 0, doneCount = 0;
 
-    if (isMcqMode) {
+    if (isExamMode) {
+      ACTIVE_QUESTIONS.forEach(q => {
+        const card = document.getElementById(`q-${q.id}`);
+        const fb = document.getElementById(`fb-${q.id}`);
+        const whyBox = document.getElementById(`why-${q.id}`);
+        const selectedInput = document.querySelector(`input[name="exam-${q.id}"]:checked`);
+        const chosen = selectedInput ? selectedInput.value : '';
+
+        card.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+        ['A', 'B', 'C', 'D'].forEach(letter => {
+          const lbl = document.getElementById(`opt-lbl-${q.id}-${letter}`);
+          if (!lbl) return;
+          if (letter === q.answer) lbl.classList.add('correct-choice');
+          else if (letter === chosen) lbl.classList.add('wrong-choice');
+        });
+
+        if (chosen) doneCount++;
+        if (chosen === q.answer) {
+          correctCount++;
+          card.classList.add('correct');
+          fb.className = 'feedback show correct-fb';
+          fb.innerHTML = `✓ Chính xác! Đáp án: <strong>${q.answer}</strong>`;
+        } else {
+          card.classList.add('incorrect');
+          fb.className = 'feedback show incorrect-fb';
+          fb.innerHTML = `${chosen ? '✗ Sai.' : 'Chưa làm.'} Đáp án đúng: <span class="correct-ans">${q.answer}</span>`;
+        }
+        if (whyBox) whyBox.classList.add('show');
+      });
+    } else if (isMcqMode) {
       ACTIVE_QUESTIONS.forEach(q => {
         const card = document.getElementById(`q-${q.id}`);
         const fb = document.getElementById(`fb-${q.id}`);
@@ -945,14 +1291,9 @@
         if (!isDone) {
           card.classList.add('incorrect');
           if (inp) inp.classList.add('incorrect');
-          const sev = evaluateSeverity('', topic, q.answer, false);
           severityCount.very++;
           fb.className = 'feedback show incorrect-fb';
-          fb.innerHTML = `<span class="severity-badge sev-very">${sev.label}</span>
-            Chưa làm. Đáp án: <span class="correct-ans">${q.answer}</span><br>
-            <strong>${topicLabel}:</strong> ${topic}<br><em>${q.explanation||''}</em>
-            ${q.signals?.length?`<br>Dấu hiệu: <strong>${q.signals.join(', ')}</strong>`:''}<br>
-            <small>${sev.reason}</small>`;
+          fb.innerHTML = `Chưa làm. Đáp án: <span class="correct-ans">${q.answer}</span>`;
           return;
         }
         const result = checkAnswer(userVal, q.answer);
@@ -962,23 +1303,14 @@
           card.classList.add('correct');
           inp.classList.add('correct');
           fb.className = 'feedback show correct-fb';
-          fb.innerHTML = `✓ Đúng! <strong>${topicLabel}:</strong> ${topic}
-            ${q.signals?.length?`<br>Dấu hiệu: ${q.signals.join(', ')}`:''}`;
+          fb.innerHTML = `✓ Đúng! <strong>${topicLabel}:</strong> ${topic}`;
         } else {
           card.classList.add('incorrect');
           inp.classList.add('incorrect');
           const sev = evaluateSeverity(userVal, topic, q.answer, result.isTypo);
           severityCount[sev.level]++;
-          const badge = `sev-${sev.level==='very'?'very':sev.level}`;
-          const typoNote = result.isTypo ? `<br><em style="color:#92400e">Gợi ý: “${result.closest}”</em>` : '';
-          const extraCompare = currentMode === 'prepositions' ? '' : ` | <strong>Gần với:</strong> ${detectUserTense(userVal)}`;
           fb.className = 'feedback show incorrect-fb';
-          fb.innerHTML = `<span class="severity-badge ${badge}">${sev.label}</span>
-            ✗ Sai. Đáp án đúng: <span class="correct-ans">${q.answer}</span>${typoNote}<br>
-            <strong>${topicLabel} chuẩn:</strong> ${topic}${extraCompare}<br>
-            <em>${q.explanation||''}</em>
-            ${q.signals?.length?`<br>Dấu hiệu: <strong>${q.signals.join(', ')}</strong>`:''}<br>
-            <small>→ ${sev.reason}</small>`;
+          fb.innerHTML = `✗ Sai. Đáp án đúng: <span class="correct-ans">${q.answer}</span><br><small>${sev.reason}</small>`;
         }
       });
 
@@ -989,8 +1321,7 @@
         if (severityCount[k]>0)
           sevHtml += `<div class="stat-box"><div class="label" style="color:${sevLabels[k].c}">${sevLabels[k].t}</div><div class="value">${severityCount[k]}</div></div>`;
       });
-      if (!sevHtml) sevHtml = '<p style="grid-column:1/-1;text-align:center;color:var(--success)">Không có lỗi! 🎉</p>';
-      document.getElementById('severityStats').innerHTML = sevHtml;
+      document.getElementById('severityStats').innerHTML = sevHtml || '<p style="grid-column:1/-1;text-align:center;color:var(--success)">Không có lỗi! 🎉</p>';
 
       const topicHtml = Object.entries(topicStats).filter(([,v])=>v.total>0)
         .sort((a,b)=>b[1].total-a[1].total)
@@ -1027,6 +1358,7 @@
     document.getElementById('totalCorrect').textContent = correctCount;
     document.getElementById('totalWrong').textContent = doneCount - correctCount;
     document.getElementById('percent').textContent = percent + '%';
+    updateHelpCounterDisplay();
 
     summarySection.classList.add('show');
     summarySection.scrollIntoView({behavior:'smooth'});
@@ -1035,7 +1367,6 @@
     updateScrollButtons();
   }
 
-  // Quy đổi điểm hệ 10 sang điểm chữ và thang điểm 4 (GPA) theo bảng quy định
   function getGrade(score10) {
     if (score10 >= 9.0) return { letter: 'A',  gpa: '4.0', desc: 'Xuất sắc (9,0 – 10,0)' };
     if (score10 >= 8.0) return { letter: 'B+', gpa: '3.5', desc: 'Khá giỏi (8,0 – 8,9)' };
@@ -1075,7 +1406,7 @@
     started = true;
     startTimer();
     updateProgress();
-    if (!isMcqMode) {
+    if (!isMcqMode && !isExamMode) {
       document.querySelector('.answer-input')?.focus();
     }
   });
@@ -1085,262 +1416,10 @@
     if (firstMissingId) {
       document.getElementById(`q-${firstMissingId}`)?.scrollIntoView({behavior:'smooth', block:'center'});
       setTimeout(() => {
-        if (!isMcqMode) document.getElementById(`input-${firstMissingId}`)?.focus();
+        if (!isMcqMode && !isExamMode) document.getElementById(`input-${firstMissingId}`)?.focus();
       }, 400);
     }
   });
   document.getElementById('btnSkipSubmit').addEventListener('click', () => doSubmit(true));
   document.getElementById('btnCancelModal').addEventListener('click', () => incompleteModal.classList.remove('show'));
-
-  /* ========== Chinese Vocabulary Mode ========== */
-  const hskLevelScreen = document.getElementById('hskLevelScreen');
-  const chineseVocabScreen = document.getElementById('chineseVocabScreen');
-  const btnChooseChinese = document.getElementById('btnChooseChinese');
-  const hskLoadStatus = document.getElementById('hskLoadStatus');
-  const vocabMeaningEl = document.getElementById('vocabMeaning');
-  const vocabHanziInput = document.getElementById('vocabHanziInput');
-  const vocabTimerEl = document.getElementById('vocabTimer');
-  const btnCheckVocab = document.getElementById('btnCheckVocab');
-  const btnNextVocab = document.getElementById('btnNextVocab');
-  const vocabResultEl = document.getElementById('vocabResult');
-  const streakCountEl = document.getElementById('streakCount');
-  const totalCorrectVocabEl = document.getElementById('totalCorrectVocab');
-  const totalAttemptedEl = document.getElementById('totalAttempted');
-
-  let chineseVocabList = [];
-  let currentVocab = null;
-  let vocabStreak = 0;
-  let vocabTotalCorrect = 0;
-  let vocabAttempted = 0;
-  let vocabTimerInterval = null;
-  let vocabRemaining = 10;
-  let vocabAnswered = false;
-  let currentHskLevel = 0;
-
-  function normalizeHanzi(s) {
-    return (s || '')
-      .replace(/\s+/g, '')
-      .replace(/[|｜]/g, '|')
-      .trim();
-  }
-
-  function getAcceptableHanzi(raw) {
-    const base = normalizeHanzi(raw);
-    if (!base) return [];
-    const parts = base.split('|').map(p => p.trim()).filter(Boolean);
-    return parts.length ? parts : [base];
-  }
-
-  function isHanziCorrect(userInput, correctRaw) {
-    const user = normalizeHanzi(userInput);
-    if (!user) return false;
-    const acceptables = getAcceptableHanzi(correctRaw);
-    return acceptables.some(a => a === user);
-  }
-
-  function stopVocabTimer() {
-    if (vocabTimerInterval) {
-      clearInterval(vocabTimerInterval);
-      vocabTimerInterval = null;
-    }
-  }
-
-  function resetVocabTimerVisual() {
-    vocabTimerEl.classList.remove('warning', 'fade-out');
-    vocabTimerEl.textContent = '10';
-    vocabTimerEl.style.opacity = '';
-    vocabTimerEl.style.transform = '';
-  }
-
-  function startVocabTimer() {
-    stopVocabTimer();
-    vocabRemaining = 10;
-    resetVocabTimerVisual();
-    vocabTimerEl.textContent = String(vocabRemaining);
-
-    vocabTimerInterval = setInterval(() => {
-      if (vocabAnswered) {
-        stopVocabTimer();
-        return;
-      }
-      vocabRemaining -= 1;
-      vocabTimerEl.textContent = String(Math.max(0, vocabRemaining));
-
-      if (vocabRemaining <= 3 && vocabRemaining > 0) {
-        vocabTimerEl.classList.add('warning');
-        vocabTimerEl.classList.remove('fade-out');
-      }
-      if (vocabRemaining <= 0) {
-        vocabTimerEl.classList.add('fade-out');
-        stopVocabTimer();
-        // Timeout = fail
-        checkVocabAnswer(true);
-      }
-    }, 1000);
-  }
-
-  function updateVocabStats() {
-    streakCountEl.textContent = String(vocabStreak);
-    totalCorrectVocabEl.textContent = String(vocabTotalCorrect);
-    totalAttemptedEl.textContent = String(vocabAttempted);
-  }
-
-  function pickRandomVocab() {
-    if (!chineseVocabList.length) return null;
-    const idx = Math.floor(Math.random() * chineseVocabList.length);
-    return chineseVocabList[idx];
-  }
-
-  function showNextVocab() {
-    currentVocab = pickRandomVocab();
-    if (!currentVocab) {
-      vocabMeaningEl.textContent = 'Không có dữ liệu từ vựng.';
-      return;
-    }
-    vocabAnswered = false;
-    vocabResultEl.style.display = 'none';
-    vocabResultEl.className = 'vocab-result';
-    vocabResultEl.innerHTML = '';
-    btnCheckVocab.style.display = 'inline-flex';
-    btnCheckVocab.disabled = false;
-    btnNextVocab.style.display = 'none';
-    vocabHanziInput.value = '';
-    vocabHanziInput.disabled = false;
-    vocabHanziInput.classList.remove('correct-input', 'wrong-input');
-    vocabMeaningEl.textContent = currentVocab.meaning || '—';
-    resetVocabTimerVisual();
-    startVocabTimer();
-    setTimeout(() => vocabHanziInput.focus(), 80);
-  }
-
-  function checkVocabAnswer(fromTimeout) {
-    if (vocabAnswered || !currentVocab) return;
-    vocabAnswered = true;
-    stopVocabTimer();
-
-    const userVal = vocabHanziInput.value;
-    const correct = !fromTimeout && isHanziCorrect(userVal, currentVocab.hanzi);
-    vocabAttempted += 1;
-
-    if (correct) {
-      vocabStreak += 1;
-      vocabTotalCorrect += 1;
-    } else {
-      vocabStreak = 0;
-    }
-    updateVocabStats();
-
-    vocabHanziInput.disabled = true;
-    vocabHanziInput.classList.add(correct ? 'correct-input' : 'wrong-input');
-    btnCheckVocab.style.display = 'none';
-    btnNextVocab.style.display = 'inline-flex';
-
-    const statusText = fromTimeout
-      ? '⏰ Hết giờ — Thất bại'
-      : (correct ? '✓ Chính xác!' : '✗ Sai rồi');
-
-    const exampleHtml = currentVocab.example
-      ? `<div class="vr-row"><span class="vr-label">Ví dụ:</span><span class="vr-value">${currentVocab.example}</span></div>`
-      : '';
-
-    vocabResultEl.className = 'vocab-result ' + (correct ? 'ok' : 'fail');
-    vocabResultEl.innerHTML = `
-      <div class="vr-status">${statusText}</div>
-      <div class="vr-hanzi">${currentVocab.hanzi}</div>
-      <div class="vr-pinyin">/${currentVocab.pinyin || ''}/</div>
-      <div class="vr-row"><span class="vr-label">Từ loại:</span><span class="vr-value">${currentVocab.pos || '—'}</span></div>
-      <div class="vr-row"><span class="vr-label">Nghĩa:</span><span class="vr-value">${currentVocab.meaning || '—'}</span></div>
-      ${exampleHtml}
-      ${!correct && userVal.trim() ? `<div class="vr-row"><span class="vr-label">Bạn viết:</span><span class="vr-value">${userVal.trim()}</span></div>` : ''}
-    `;
-    vocabResultEl.style.display = 'block';
-  }
-
-  async function loadHskLevel(level) {
-    hskLoadStatus.textContent = `Đang tải HSK ${level}...`;
-    document.querySelectorAll('.hsk-level-btn').forEach(b => b.disabled = true);
-    try {
-      const res = await fetch(`https://cdn.jsdelivr.net/gh/mailrobotman093-cmyk/LuyenTap@6de01c2fa0a2d68ab2d5e487ae095982d9b82ff3/hsk${level}.json`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (!Array.isArray(data) || !data.length) throw new Error('Danh sách trống');
-      chineseVocabList = data;
-      currentHskLevel = level;
-      hskLoadStatus.textContent = '';
-
-      hskLevelScreen.style.display = 'none';
-      chineseVocabScreen.style.display = 'block';
-      headerTitle.textContent = `Luyện từ vựng HSK ${level}`;
-      headerSubtitle.textContent = `${data.length} từ • Viết Hán tự trong 10 giây`;
-
-      vocabStreak = 0;
-      vocabTotalCorrect = 0;
-      vocabAttempted = 0;
-      updateVocabStats();
-      showNextVocab();
-    } catch (err) {
-      console.error(err);
-      hskLoadStatus.textContent = `Lỗi tải dữ liệu HSK ${level}. Kiểm tra file hsk${level}.json.`;
-      document.querySelectorAll('.hsk-level-btn').forEach(b => b.disabled = false);
-    }
-  }
-
-  function selectChineseMode() {
-    isChineseMode = true;
-    isMcqMode = false;
-    currentMode = 'chinese';
-    modeSelectorScreen.style.display = 'none';
-    setupPanel.style.display = 'none';
-    sessionInfo.style.display = 'none';
-    controlsBar.style.display = 'none';
-    container.style.display = 'none';
-    footer.style.display = 'none';
-    mcqUploadScreen.style.display = 'none';
-    chineseVocabScreen.style.display = 'none';
-    summarySection.classList.remove('show');
-    hourglassBubble.classList.remove('show', 'paused', 'warning');
-    progressBubble.classList.remove('show');
-    calendarPopup.classList.remove('show');
-
-    headerTitle.textContent = 'Luyện từ vựng tiếng Trung';
-    headerSubtitle.textContent = 'Chọn cấp độ HSK để bắt đầu';
-    btnBackMode.style.display = 'inline-flex';
-    hskLevelScreen.style.display = 'block';
-    hskLoadStatus.textContent = '';
-    document.querySelectorAll('.hsk-level-btn').forEach(b => b.disabled = false);
-  }
-
-  btnChooseChinese.addEventListener('click', selectChineseMode);
-
-  document.querySelectorAll('.hsk-level-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const level = parseInt(btn.dataset.level, 10);
-      if (level) loadHskLevel(level);
-    });
-  });
-
-  btnCheckVocab.addEventListener('click', () => checkVocabAnswer(false));
-  btnNextVocab.addEventListener('click', showNextVocab);
-
-  vocabHanziInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && !vocabAnswered) {
-      e.preventDefault();
-      checkVocabAnswer(false);
-    } else if (e.key === 'Enter' && vocabAnswered) {
-      e.preventDefault();
-      showNextVocab();
-    }
-  });
-
-  // Patch back button to handle Chinese mode
-  const originalBackHandler = btnBackMode.onclick;
-  btnBackMode.addEventListener('click', () => {
-    stopVocabTimer();
-    isChineseMode = false;
-    chineseVocabList = [];
-    currentVocab = null;
-    hskLevelScreen.style.display = 'none';
-    chineseVocabScreen.style.display = 'none';
-  }, true);
-
 })();
