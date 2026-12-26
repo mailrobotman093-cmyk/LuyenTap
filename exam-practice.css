@@ -81,7 +81,6 @@
 .exam-paper-header {
   display: flex;
   justify-content: space-between;
-  gap: 1.5rem;
   text-align: center;
   margin-bottom: 0.75rem;
 }
@@ -254,6 +253,48 @@
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.16);
 }
 
+/* ==================== ĐÁP ÁN ==================== */
+/* Mặc định ẩn trang đáp án trên giao diện làm bài */
+.exam-answer-sheet {
+  display: none;
+}
+
+@media print {
+  .exam-answer-sheet {
+    display: block !important;
+    break-before: page;
+    page-break-before: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    font-family: "Times New Roman", Times, serif;
+    color: #111827;
+    padding-top: 4mm;
+  }
+
+  .exam-answer-header {
+    text-align: center;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #111827;
+  }
+
+  .exam-answer-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px 10px;
+    font-size: 14px;
+  }
+
+  .exam-answer-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+  }
+}
+/* ==================== HẾT ĐÁP ÁN ==================== */
+
 @media (max-width: 900px) {
   .exam-options-grid {
     grid-template-columns: 1fr;
@@ -288,14 +329,7 @@ body:not(.exam-active) .exam-hourglass-left,
   }
 
   /* Ẩn hẳn khỏi luồng layout, không để lại khoảng trống */
-  header,
-  .exam-top-bar,
-  .exam-hourglass-left,
-  .exam-submit-bar,
-  .no-print,
-  #vocabPopup,
-  #summarySection,
-  .modal-overlay {
+  body>header, .exam-top-bar, .exam-hourglass-left, .exam-submit-bar {
     display: none !important;
   }
 
