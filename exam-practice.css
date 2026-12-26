@@ -178,6 +178,89 @@
   scroll-margin-top: 120px;
 }
 
+/* Căn giữa toàn bộ khối tiêu đề đề thi */
+.exam-paper-header--centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+/* Tùy biến Bootstrap form-check cho đề thi (căn giữa chuẩn với chữ) */
+.exam-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 1.25rem;
+  padding-left: 0.25rem;
+}
+
+.exam-option-label.form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.45rem 0.75rem;
+  min-height: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.exam-option-label.form-check .form-check-input {
+  float: none;
+  margin: 0;
+  flex-shrink: 0;
+  width: 1.1em;
+  height: 1.1em;
+  cursor: pointer;
+  border-color: #64748b;
+}
+
+.exam-option-label.form-check:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+/* Hiệu ứng thị giác khi đã chọn đáp án */
+.exam-option-label.form-check.is-selected,
+.exam-option-label.form-check:has(.form-check-input:checked) {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16), 0 4px 12px rgba(37, 99, 235, 0.12);
+  transform: translateX(2px);
+}
+
+.exam-option-label.form-check:has(.form-check-input:checked) .form-check-input {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+
+/* Giữ màu đúng/sai ưu tiên sau khi nộp bài */
+.exam-option-label.form-check.correct {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #166534;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
+}
+
+.exam-option-label.form-check.wrong {
+  background: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.16);
+}
+
+@media (max-width: 900px) {
+  .exam-options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* [FIX 3] Ẩn/khóa nút đổi chủ đề khi đang làm đề thi */
 body.exam-in-progress #btnBackMode {
   display: none !important;
